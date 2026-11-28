@@ -71,6 +71,8 @@
     font-weight:600;padding:.82rem 1.6rem;border-radius:7px;text-decoration:none;border:1px solid transparent;cursor:pointer}
   .btn-p{background:var(--sage);color:#fff}
   .btn-p:hover{background:var(--sage-d)}
+  .btn-o{background:#fff;color:var(--ink);border-color:var(--line)}
+  .btn-o:hover{border-color:var(--sage);color:var(--sage-d)}
   .btn-p:disabled{opacity:.6;cursor:wait}
   .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
 
@@ -188,6 +190,9 @@
     <span class="eyebrow" data-i18n="clubEyebrow">Le club</span>
     <h2 data-i18n="clubTitle">Un club de judo du village, né en 1979</h2>
     <p class="lede" data-i18n="clubLede">Le Judo Club de La Couture-Boussey fait partie du JAC-27, Judo Alliance Compétit'Eure, qui réunit les clubs d'Anet, de La Couture-Boussey et d'Ézy-sur-Eure. Son histoire commence en 1979, quand Michel Bréban fonde un club de judo à Bueil. Depuis 2000, le club s'entraîne au Complexe sportif Isabelle Bacon, rue d'Ézy, où l'on pratique le judo et le ju-jitsu, en loisir comme en compétition.</p>
+    <div class="btns">
+      <a class="btn btn-o" href="http://alliance27.judo.gym.free.fr/" target="_blank" rel="noopener" data-i18n="clubLink">Visiter le site du club →</a>
+    </div>
   </div>
 </section>
 
@@ -422,6 +427,7 @@ const EN = {
   clubTitle:"A village judo club, founded in 1979",
   clubLede:"The Judo Club de La Couture-Boussey is part of JAC-27, Judo Alliance Compétit'Eure, which brings together the clubs of Anet, La Couture-Boussey and Ézy-sur-Eure. Its story begins in 1979, when Michel Bréban founded a judo club in Bueil. Since 2000 the club has trained at the Complexe sportif Isabelle Bacon on rue d'Ézy, teaching judo and ju-jitsu, for fun and for competition.",
 
+  clubLink:"Visit the club's website →",
   profEyebrow:"The instructors",
   profTitle:"Your instructors for the weekend",
   mbRole:"Club founder · state-qualified instructor",
