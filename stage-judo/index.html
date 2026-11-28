@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage de judo, 26–28 février 2027 — Judo Club de La Couture-Boussey</title>
+<!-- Page cachee : ni lien depuis le site, ni sitemap, ni indexation.
+     On ne la met pas dans robots.txt : ce fichier est public et revelerait l'adresse. -->
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#6f7d66" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8471' stroke-width='2' stroke-linecap='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>" />
+<style>
+  :root{
+    --ink:#2b2722; --ink-soft:#5c5348; --line:#e2dcd2;
+    --paper:#fbf9f5; --paper-2:#f3efe7; --sage:#6f7d66; --sage-d:#55614d;
+    --clay:#a8613f; --max:1140px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:17px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    -webkit-font-smoothing:antialiased}
+  h1,h2,h3{line-height:1.18;margin:0 0 .5em;font-weight:600;letter-spacing:-.01em}
+  h1{font-size:clamp(2.3rem,6vw,4rem)}
+  h2{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  h3{font-size:1.18rem}
+  p{margin:0 0 1em}
+  a{color:var(--sage-d)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+  section{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line);scroll-margin-top:62px}
+  .eyebrow{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.76rem;font-weight:600;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:.9rem;display:block}
+  .lede{font-size:clamp(1.1rem,2vw,1.32rem);color:var(--ink-soft);max-width:42rem}
+  .sans{font-family:ui-sans-serif,system-ui,sans-serif}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(251,249,245,.88);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:1.5rem;height:62px}
+  .brand{font-weight:600;font-size:1.16rem;text-decoration:none;color:var(--ink);white-space:nowrap}
+  nav{margin-left:auto;display:flex;align-items:center;gap:1.1rem}
+  nav a{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.86rem;color:var(--ink-soft);
+    text-decoration:none;white-space:nowrap}
+  nav a:hover{color:var(--sage-d)}
+  @media(max-width:1000px){nav .nlink{display:none}}
+  nav a.ncta{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.86rem;text-decoration:none;
+    color:#fff;background:var(--sage);padding:.45rem .95rem;border-radius:7px;font-weight:600;white-space:nowrap}
+  nav a.ncta:hover{background:var(--sage-d)}
+  @media(max-width:520px){nav a.ncta{display:none}}
+  .lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+  .lang button{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.76rem;font-weight:600;
+    letter-spacing:.06em;padding:.32rem .68rem;border:0;background:transparent;color:var(--ink-soft);cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--sage);color:#fff}
+
+  .hero{position:relative;min-height:clamp(460px,70vh,640px);display:grid;align-items:end;
+    border-top:0;padding:0;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(30,26,22,.30) 0%,rgba(30,26,22,.25) 40%,rgba(30,26,22,.82) 100%)}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:clamp(2.6rem,6vw,4.5rem);color:#fff}
+  .hero h1{color:#fff;max-width:18ch}
+  .hero .lede{color:rgba(255,255,255,.92)}
+  .hero.plain{min-height:0;background:#2b2722;padding-top:clamp(4rem,10vw,7rem)}
+  .hero.plain::after{display:none}
+  .hero.plain .wrap{width:100%}
+  .tag{display:inline-block;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.74rem;
+    font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#fff;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+    padding:.36rem .85rem;border-radius:99px;margin-bottom:1.3rem;backdrop-filter:blur(4px)}
+
+  .btn{display:inline-block;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.93rem;
+    font-weight:600;padding:.82rem 1.6rem;border-radius:7px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-p{background:var(--sage);color:#fff}
+  .btn-p:hover{background:var(--sage-d)}
+  .btn-p:disabled{opacity:.6;cursor:wait}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+
+  /* programme */
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.4rem}
+  @media(max-width:900px){.days{grid-template-columns:1fr}}
+  .day{background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.5rem 1.4rem}
+  .day h3{margin-bottom:.2rem}
+  .day .date{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:1rem}
+  .day ol{list-style:none;margin:0;padding:0}
+  .day li{display:grid;grid-template-columns:5.6rem 1fr;gap:.8rem;padding:.6rem 0;border-top:1px solid var(--line)}
+  .day li:first-child{border-top:0}
+  .day time,.day .t{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.86rem;font-weight:600;color:var(--ink);
+    font-variant-numeric:tabular-nums}
+  .day li span{font-size:.97rem;color:var(--ink-soft)}
+  .day li.mat span{color:var(--ink);font-weight:600}
+
+  /* enseignants */
+  .profs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.4rem}
+  @media(max-width:840px){.profs{grid-template-columns:1fr}}
+  .prof{background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.6rem 1.5rem}
+  .prof h3{font-size:1.45rem;margin-bottom:.25rem}
+  .prof .role{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:1rem}
+  .prof p{font-size:.98rem;color:var(--ink-soft)}
+  .prof p:last-child{margin-bottom:0}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+  @media(max-width:840px){.split{grid-template-columns:1fr}}
+  .figure img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 40px -18px rgba(43,39,34,.45)}
+  picture{display:contents}
+
+  /* tarifs */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.2rem}
+  @media(max-width:760px){.prices{grid-template-columns:1fr}}
+  .price{border-left:2px solid var(--sage);padding-left:1.05rem}
+  .price b{display:block;font-size:clamp(1.6rem,3vw,2rem);line-height:1.1}
+  .price span{display:block;margin-top:.3rem;line-height:1.45;
+    font-family:ui-sans-serif,system-ui,sans-serif;font-size:.86rem;color:var(--ink-soft)}
+
+  /* formulaire */
+  form{max-width:46rem}
+  fieldset{border:0;margin:0 0 1.6rem;padding:0}
+  legend{font-size:1.18rem;font-weight:600;margin-bottom:.9rem;padding:0}
+  label,.lbl{display:block;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.9rem;
+    font-weight:500;margin-bottom:.42rem}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:.97rem;
+    padding:.7rem .85rem;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--sage);outline-offset:-1px;border-color:var(--sage)}
+  .field{margin-bottom:1.15rem}
+  .fields2{display:grid;grid-template-columns:1fr 1fr;gap:0 1.2rem}
+  @media(max-width:640px){.fields2{grid-template-columns:1fr}}
+  .choices{display:grid;gap:.55rem}
+  .choice{display:flex;gap:.7rem;align-items:flex-start;background:#fff;border:1px solid var(--line);
+    border-radius:8px;padding:.75rem .9rem;cursor:pointer;margin:0;font-weight:400}
+  .choice:has(input:checked){border-color:var(--sage);box-shadow:0 0 0 1px var(--sage) inset}
+  .choice input{margin:.25rem 0 0;accent-color:var(--sage-d);flex-shrink:0}
+  .choice b{font-weight:600}
+  .choice small{display:block;color:var(--ink-soft);font-size:.82rem;margin-top:.1rem}
+  .choice .p{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:.8rem}
+  .note{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.84rem;color:var(--ink-soft)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;margin:0 0 1.4rem;
+    font-family:ui-sans-serif,system-ui,sans-serif}
+  .total b{font-size:1.5rem;font-variant-numeric:tabular-nums}
+  .total small{display:block;color:var(--ink-soft);font-size:.8rem;margin-top:.15rem}
+  #formMsg{display:none;margin-top:1rem;padding:.9rem 1.1rem;border-radius:7px;
+    font-family:ui-sans-serif,system-ui,sans-serif;font-size:.92rem}
+  #formMsg.ok{display:block;background:#e8ede4;color:var(--sage-d);border:1px solid #cbd6c2}
+  #formMsg.err{display:block;background:#f9ece9;color:#9a3d28;border:1px solid #eed5cf}
+
+  footer{background:#211e1a;color:rgba(240,236,229,.62);padding:2.6rem 0 2.2rem;
+    font-family:ui-sans-serif,system-ui,sans-serif;font-size:.88rem}
+  footer a{color:rgba(240,236,229,.9)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/">Le Clos des Clefs</a>
+    <nav>
+      <a class="nlink" href="/#mariages" data-i18n="navWeddings">Mariages</a>
+      <a class="nlink" href="/#seminaires" data-i18n="navSeminars">Séminaires</a>
+      <a class="nlink" href="/#chambres" data-i18n="navRooms">Chambres</a>
+      <a class="nlink" href="/#lieu" data-i18n="navPlace">Le lieu</a>
+      <a class="nlink" href="/#histoire" data-i18n="navStory">L'histoire</a>
+      <a class="nlink" href="/#acces" data-i18n="navAccess">Accès</a>
+      <a class="nlink" href="/#contact" data-i18n="navContact">Contact</a>
+      <a class="ncta" href="#inscription" data-i18n="navCta">S'inscrire</a>
+      <div class="lang">
+        <button type="button" data-lang="fr" aria-pressed="true" lang="fr" aria-label="Afficher la page en français">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="View this page in English">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero plain">
+  <div class="wrap">
+    <span class="tag" data-i18n="heroTag">26 – 28 février 2027 · La Couture-Boussey, Normandie</span>
+    <h1 data-i18n="heroTitle">Stage de judo du Judo Club de La Couture-Boussey</h1>
+    <p class="lede" data-i18n="heroLede">Trois jours sur le tatami avec Michel Bréban et Isabelle Bacon : cinq séances, des repas pris ensemble, et un hébergement dans le village pour celles et ceux qui viennent de Londres.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="#inscription" data-i18n="heroCta">S'inscrire au stage</a>
+    </div>
+  </div>
+</section>
+
+<section id="club">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="clubEyebrow">Le club</span>
+    <h2 data-i18n="clubTitle">Un club de judo du village, né en 1979</h2>
+    <p class="lede" data-i18n="clubLede">Le Judo Club de La Couture-Boussey fait partie du JAC-27, Judo Alliance Compétit'Eure, qui réunit les clubs d'Anet, de La Couture-Boussey et d'Ézy-sur-Eure. Son histoire commence en 1979, quand Michel Bréban fonde un club de judo à Bueil. Depuis 2000, le club s'entraîne au Complexe sportif Isabelle Bacon, rue d'Ézy, où l'on pratique le judo et le ju-jitsu, en loisir comme en compétition.</p>
+  </div>
+</section>
+
+<section id="enseignants" style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="profEyebrow">Les enseignants</span>
+    <h2 data-i18n="profTitle">Vos enseignants pour le week-end</h2>
+    <div class="profs">
+      <article class="prof">
+        <h3>Michel Bréban</h3>
+        <span class="role" data-i18n="mbRole">Fondateur du club · enseignant diplômé d'État</span>
+        <p data-i18n="mbP1">Michel Bréban fonde le judo club de Bueil le 10 octobre 1979. Le club grandit avec lui : au gymnase intercommunal d'Ézy en 1984, dans un dojo à La Couture-Boussey en 1990, avec un deuxième club à Anet en 1997, puis en 2000 avec l'ouverture du complexe sportif de La Couture-Boussey et la création du JAC-27.</p>
+        <p data-i18n="mbP2">De 1979 à 2000, son club forme 25 ceintures noires et remporte huit titres nationaux. C'est avec lui qu'Isabelle Bacon a commencé le judo, en 1992.</p>
+      </article>
+      <article class="prof">
+        <h3>Isabelle Bacon</h3>
+        <span class="role" data-i18n="ibRole">5ᵉ dan · championne du monde de ju-jitsu</span>
+        <p data-i18n="ibP1">Isabelle Bacon débute le judo en 1992 à Ézy-sur-Eure, avec Michel Bréban. Ceinture noire en 1995, 5ᵉ dan depuis 2014, titulaire du brevet d'État, elle est championne de France de judo (D3) en 1997 avant de se tourner vers le ju-jitsu.</p>
+        <p data-i18n="ibP2">En ju-jitsu combat, elle est championne du monde en individuel en 2002 à Punta del Este et en 2006 à Rotterdam, et par équipe en 2002. Sur douze championnats du monde et deux Jeux mondiaux, elle totalise cinq titres mondiaux, dont deux comme entraîneur de l'équipe de France, à Malmö en 2018 et à Abu Dhabi en 2019, deux titres de vice-championne du monde et cinq médailles de bronze.</p>
+        <p data-i18n="ibP3">Le complexe sportif de La Couture-Boussey porte son nom. Elle y enseigne le judo, le ju-jitsu, le fight, l'expression technique et le jiu-jitsu brésilien.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="programme">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="progEyebrow">Programme</span>
+    <h2 data-i18n="progTitle">Trois jours sur le tatami</h2>
+    <p class="lede" data-i18n="progLede">Les horaires sont donnés à titre indicatif et pourront être ajustés avec le club.</p>
+
+    <div class="days">
+      <div class="day">
+        <h3 data-i18n="d1">Vendredi</h3>
+        <span class="date" data-i18n="d1date">26 février</span>
+        <ol>
+          <li><span class="t" data-i18n="d1a_t">vers 15 h</span><span data-i18n="d1a">Arrivée et installation</span></li>
+          <li class="mat"><span class="t">18 h – 20 h</span><span data-i18n="d1b">Première séance</span></li>
+          <li><span class="t" data-i18n="evening">Soir</span><span data-i18n="d1c">Dîner</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3 data-i18n="d2">Samedi</h3>
+        <span class="date" data-i18n="d2date">27 février</span>
+        <ol>
+          <li class="mat"><span class="t">9 h 30 – 12 h</span><span data-i18n="d2a">Séance du matin</span></li>
+          <li class="mat"><span class="t">14 h – 17 h</span><span data-i18n="d2b">Séance de l'après-midi</span></li>
+          <li><span class="t" data-i18n="evening">Soir</span><span data-i18n="d2c">Dîner à la ferme (repas traiteur envisagé)</span></li>
+        </ol>
+      </div>
+      <div class="day">
+        <h3 data-i18n="d3">Dimanche</h3>
+        <span class="date" data-i18n="d3date">28 février</span>
+        <ol>
+          <li class="mat"><span class="t">9 h 30 – 12 h</span><span data-i18n="d3a">Dernière séance</span></li>
+          <li><span class="t" data-i18n="noon">Midi</span><span data-i18n="d3b">Déjeuner</span></li>
+          <li><span class="t" data-i18n="d3c_t">vers 15 h</span><span data-i18n="d3c">Départ, retour vers Londres</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hebergement" style="background:var(--paper-2)">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow" data-i18n="stayEyebrow">Pour ceux qui voyagent</span>
+      <h2 data-i18n="stayTitle">Dormir au Clos des Clefs</h2>
+      <p class="lede" data-i18n="stayLede">Les judokas qui viennent de Londres sont accueillis au Clos des Clefs, un domaine familial du village. Deux nuits, vendredi et samedi : choisissez une chambre partagée ou individuelle, et ajoutez le petit-déjeuner si vous le souhaitez.</p>
+      <div class="prices" style="grid-template-columns:1fr">
+        <div class="price"><b>£30</b><span data-i18n="pShared">par nuit, en chambre partagée</span></div>
+        <div class="price"><b>£50</b><span data-i18n="pSolo">par nuit, en chambre individuelle</span></div>
+        <div class="price"><b>£10</b><span data-i18n="pBreakfast">par petit-déjeuner, samedi et dimanche</span></div>
+      </div>
+    </div>
+    <div class="figure">
+      <picture>
+        <source type="image/webp" sizes="(max-width:840px) 100vw, 540px" srcset="../images/grange-cour-900.webp 900w, ../images/grange-cour-1800.webp 1800w" />
+        <img src="../images/grange-cour.jpg" loading="lazy" decoding="async" alt="La grange et la cour du Clos des Clefs" />
+      </picture>
+    </div>
+  </div>
+</section>
+
+<!-- Les valeurs envoyees sont en francais et ne changent pas avec la langue
+     affichee : chaque inscription arrive lisible, comme sur la page d'accueil. -->
+<section id="inscription">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="regEyebrow">Inscription</span>
+    <h2 data-i18n="regTitle">Réserver sa place</h2>
+    <p class="lede" data-i18n="regLede">Une inscription par personne. Nous en avons besoin pour organiser les chambres et commander les repas : nous vous confirmerons votre réservation par e-mail.</p>
+
+    <form id="judo" novalidate style="margin-top:2.2rem">
+      <fieldset>
+        <legend data-i18n="fsYou">Vous</legend>
+        <div class="fields2">
+          <div class="field">
+            <label for="nom" data-i18n="qName">Prénom et nom</label>
+            <input type="text" id="nom" name="nom" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email" data-i18n="qEmail">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+        </div>
+        <div class="fields2">
+          <div class="field">
+            <label for="tel" data-i18n="qPhone">Téléphone</label>
+            <input type="tel" id="tel" name="telephone" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="club" data-i18n="qClub">Club</label>
+            <input type="text" id="club" name="club" />
+          </div>
+        </div>
+        <div class="field" style="max-width:22rem">
+          <label for="grade" data-i18n="qGrade">Grade (ceinture)</label>
+          <input type="text" id="grade" name="grade" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="fsRoom">Chambre</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="hebergement" value="Chambre partagée" data-rate="30" required checked />
+            <span><b data-i18n="rShared">Chambre partagée</b><small data-i18n="rSharedSub">Avec d'autres participants au stage</small></span>
+            <span class="p" data-i18n="perNight30">£30 / nuit</span></label>
+          <label class="choice"><input type="radio" name="hebergement" value="Chambre individuelle" data-rate="50" />
+            <span><b data-i18n="rSolo">Chambre individuelle</b><small data-i18n="rSoloSub">Une chambre rien que pour vous</small></span>
+            <span class="p" data-i18n="perNight50">£50 / nuit</span></label>
+          <label class="choice"><input type="radio" name="hebergement" value="Pas d'hébergement" data-rate="0" />
+            <span><b data-i18n="rNone">Pas besoin d'hébergement</b><small data-i18n="rNoneSub">Je dors ailleurs</small></span></label>
+        </div>
+        <div id="nightsBox" style="margin-top:1.1rem">
+          <span class="lbl" data-i18n="qNights">Nuits</span>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="nuit" value="Vendredi 26" checked />
+              <span><b data-i18n="nFri">Vendredi 26 février</b></span></label>
+            <label class="choice"><input type="checkbox" name="nuit" value="Samedi 27" checked />
+              <span><b data-i18n="nSat">Samedi 27 février</b></span></label>
+          </div>
+        </div>
+        <div id="shareBox" class="field" style="margin-top:1.1rem">
+          <label for="partage" data-i18n="qShare">Avec qui aimeriez-vous partager ? (facultatif)</label>
+          <input type="text" id="partage" name="partage_avec" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="fsBreakfast">Petit-déjeuner</legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="petit_dej" value="Samedi 27" />
+            <span><b data-i18n="bSat">Samedi 27 février</b></span><span class="p">£10</span></label>
+          <label class="choice"><input type="checkbox" name="petit_dej" value="Dimanche 28" />
+            <span><b data-i18n="bSun">Dimanche 28 février</b></span><span class="p">£10</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="fsDiet">Repas</legend>
+        <div class="field">
+          <label for="regime" data-i18n="qDiet">Régime alimentaire</label>
+          <select id="regime" name="regime">
+            <option value="Aucun" data-i18n="dNone">Aucune restriction</option>
+            <option value="Végétarien" data-i18n="dVeg">Végétarien</option>
+            <option value="Végan" data-i18n="dVegan">Végan</option>
+            <option value="Pescétarien" data-i18n="dPesc">Pescétarien</option>
+            <option value="Halal" data-i18n="dHalal">Halal</option>
+            <option value="Casher" data-i18n="dKosher">Casher</option>
+            <option value="Sans porc" data-i18n="dPork">Sans porc</option>
+            <option value="Autre (voir précisions)" data-i18n="dOther">Autre (précisez ci-dessous)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="allergies" data-i18n="qAllergies">Allergies, intolérances ou autres précisions</label>
+          <input type="text" id="allergies" name="allergies" />
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label for="message" data-i18n="qMessage">Autre chose à nous dire ? (facultatif)</label>
+        <textarea id="message" name="message" rows="3"></textarea>
+      </div>
+
+      <div class="total" aria-live="polite">
+        <div><span data-i18n="totalLbl">Hébergement et petits-déjeuners</span><small data-i18n="totalSub">Estimation, confirmée avec votre réservation</small></div>
+        <b id="total">£60</b>
+      </div>
+
+      <!-- Champ piege : invisible et ignore par un humain, rempli par les robots. -->
+      <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+        <label for="site_web">Site web</label>
+        <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off" />
+      </div>
+      <button type="submit" class="btn btn-p" data-i18n="submit">Envoyer mon inscription</button>
+      <p class="note" style="margin-top:.9rem" data-i18n="privacy">Vos informations servent uniquement à organiser le stage. Elles ne sont ni revendues ni partagées.</p>
+      <div id="formMsg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div style="color:#fff;font-size:1.05rem;font-weight:600;margin-bottom:.3rem" data-i18n="footTitle">Stage de judo, 26 – 28 février 2027</div>
+    <div data-i18n="footClub">Judo Club de La Couture-Boussey · JAC-27</div>
+    <div>Complexe sportif Isabelle Bacon, 13 bis rue d'Ézy, 27750 La Couture-Boussey</div>
+    <div><a href="http://alliance27.judo.gym.free.fr/" target="_blank" rel="noopener" data-i18n="footSite">Site du club</a></div>
+    <div style="margin-top:.4rem"><span data-i18n="footQ">Une question ?</span> <a href="mailto:jb@musichackspace.org">jb@musichackspace.org</a></div>
+  </div>
+</footer>
+
+<script>
+/* Meme relais que le formulaire de la page d'accueil (contact-worker/),
+   qui reconnait une inscription au stage a son champ « formulaire ». */
+const FORM_ENDPOINT = "https://api.leclosdesclefs.com/";
+const CONTACT_EMAIL = "jb@musichackspace.org";
+const BREAKFAST = 10;
+
+/* ---------------------------- i18n ----------------------------
+   Le francais vit dans le HTML ; l'anglais ici, par cle data-i18n. */
+const EN = {
+  navWeddings:"Weddings", navSeminars:"Seminars", navRooms:"Rooms", navPlace:"The place",
+  navStory:"The story", navAccess:"Getting here", navContact:"Contact",
+  navCta:"Register",
+  heroTag:"26 – 28 February 2027 · La Couture-Boussey, Normandy",
+  heroTitle:"Judo weekend with the Judo Club de La Couture-Boussey",
+  heroLede:"Three days on the mat with Michel Bréban and Isabelle Bacon: five sessions, meals together, and somewhere to stay in the village for those coming from London.",
+
+  clubEyebrow:"The club",
+  clubTitle:"A village judo club, founded in 1979",
+  clubLede:"The Judo Club de La Couture-Boussey is part of JAC-27, Judo Alliance Compétit'Eure, which brings together the clubs of Anet, La Couture-Boussey and Ézy-sur-Eure. Its story begins in 1979, when Michel Bréban founded a judo club in Bueil. Since 2000 the club has trained at the Complexe sportif Isabelle Bacon on rue d'Ézy, teaching judo and ju-jitsu, for fun and for competition.",
+
+  profEyebrow:"The instructors",
+  profTitle:"Your instructors for the weekend",
+  mbRole:"Club founder · state-qualified instructor",
+  mbP1:"Michel Bréban founded the Bueil judo club on 10 October 1979. The club grew with him: to the intercommunal gym in Ézy in 1984, to a dojo in La Couture-Boussey in 1990, with a second club in Anet in 1997, and in 2000 to the new sports complex in La Couture-Boussey and the founding of JAC-27.",
+  mbP2:"Between 1979 and 2000 his club produced 25 black belts and won eight national titles. Isabelle Bacon started judo with him, in 1992.",
+  ibRole:"5th dan · ju-jitsu world champion",
+  ibP1:"Isabelle Bacon started judo in 1992 in Ézy-sur-Eure, with Michel Bréban. Black belt in 1995, 5th dan since 2014 and holder of the French state coaching diploma, she was French judo champion (D3) in 1997 before turning to ju-jitsu.",
+  ibP2:"In ju-jitsu fighting she became individual world champion in Punta del Este in 2002 and in Rotterdam in 2006, and team world champion in 2002. Across twelve world championships and two World Games she has five world titles, two of them as a coach of the French national team, in Malmö in 2018 and Abu Dhabi in 2019, along with two world silver medals and five bronzes.",
+  ibP3:"The sports complex in La Couture-Boussey bears her name. She teaches judo, ju-jitsu, fighting, technical expression and Brazilian jiu-jitsu there.",
+  heroCta:"Register for the weekend",
+
+  progEyebrow:"Programme",
+  progTitle:"Three days on the mat",
+  progLede:"Times are a guide and may be adjusted with the club.",
+  d1:"Friday", d1date:"26 February",
+  d1a_t:"around 3 pm", d1a:"Arrival and settling in",
+  d1b:"First session", evening:"Evening", d1c:"Dinner",
+  d2:"Saturday", d2date:"27 February",
+  d2a:"Morning session", d2b:"Afternoon session",
+  d2c:"Dinner at the farm (catered meal planned)",
+  d3:"Sunday", d3date:"28 February",
+  d3a:"Final session", noon:"Lunchtime", d3b:"Lunch",
+  d3c_t:"around 3 pm", d3c:"Departure, back to London",
+
+  stayEyebrow:"For those travelling",
+  stayTitle:"Staying at Le Clos des Clefs",
+  stayLede:"Judoka coming from London stay at Le Clos des Clefs, a family-owned estate in the village. Two nights, Friday and Saturday: choose a shared or a single room, and add breakfast if you'd like it.",
+  pShared:"per night, shared room",
+  pSolo:"per night, single room",
+  pBreakfast:"per breakfast, Saturday and Sunday",
+
+  regEyebrow:"Registration",
+  regTitle:"Book your place",
+  regLede:"One registration per person. We need it to arrange the rooms and order the meals; we'll confirm your booking by email.",
+  fsYou:"You",
+  qName:"First and last name", qEmail:"Email", qPhone:"Phone", qClub:"Club", qGrade:"Grade (belt)",
+  fsRoom:"Room",
+  rShared:"Shared room", rSharedSub:"With other people on the weekend", perNight30:"£30 / night",
+  rSolo:"Single room", rSoloSub:"A room to yourself", perNight50:"£50 / night",
+  rNone:"No accommodation needed", rNoneSub:"I'm staying elsewhere",
+  qNights:"Nights", nFri:"Friday 26 February", nSat:"Saturday 27 February",
+  qShare:"Who would you like to share with? (optional)",
+  fsBreakfast:"Breakfast", bSat:"Saturday 27 February", bSun:"Sunday 28 February",
+  fsDiet:"Meals",
+  qDiet:"Dietary requirements",
+  dNone:"No restrictions", dVeg:"Vegetarian", dVegan:"Vegan", dPesc:"Pescatarian",
+  dHalal:"Halal", dKosher:"Kosher", dPork:"No pork", dOther:"Other (please give details below)",
+  qAllergies:"Allergies, intolerances or other details",
+  qMessage:"Anything else we should know? (optional)",
+  totalLbl:"Accommodation and breakfasts", totalSub:"Estimate, confirmed with your booking",
+  submit:"Send my registration",
+  privacy:"Your details are used only to organise the weekend. They are never sold or shared.",
+  footTitle:"Judo weekend, 26 – 28 February 2027",
+  footClub:"Judo Club de La Couture-Boussey · JAC-27",
+  footSite:"Club website",
+  footQ:"Any questions?",
+
+  metaTitle:"Judo weekend, 26–28 February 2027 — Judo Club de La Couture-Boussey",
+  needed:"Please give your name and a valid email address so we can confirm your booking.",
+  sending:"Sending…",
+  sendingOk:"Thank you — your registration has been sent. We'll confirm your booking by email.",
+  sendingErr:"Sending failed. You can register by writing to "
+};
+
+const NODES = [...document.querySelectorAll("[data-i18n]")];
+const FR = {};
+NODES.forEach(n => { FR[n.dataset.i18n] = n.innerHTML; });
+const FR_EXTRA = Object.assign({}, FR, {
+  metaTitle: document.title,
+  needed:"Indiquez votre nom et une adresse e-mail valide, pour que nous puissions confirmer votre réservation.",
+  sending:"Envoi en cours…",
+  sendingOk:"Merci — votre inscription est bien envoyée. Nous vous confirmerons votre réservation par e-mail.",
+  sendingErr:"L'envoi a échoué. Vous pouvez vous inscrire en écrivant à "
+});
+let STR = FR_EXTRA;
+
+function setLang(lang){
+  const dict = lang === "en" ? EN : FR;
+  NODES.forEach(n => { const v = dict[n.dataset.i18n]; if (v !== undefined) n.innerHTML = v; });
+  STR = lang === "en" ? EN : FR_EXTRA;
+  document.documentElement.lang = lang;
+  document.title = STR.metaTitle;
+  document.querySelectorAll(".lang button").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("closdesclefs-lang", lang); } catch (e) {}
+}
+document.querySelectorAll(".lang button").forEach(b =>
+  b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+/* Langue initiale : ?lang= > choix enregistre > navigateur > francais */
+(function initLang(){
+  const q = new URLSearchParams(location.search).get("lang");
+  let saved = null;
+  try { saved = localStorage.getItem("closdesclefs-lang"); } catch (e) {}
+  const nav = (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en";
+  setLang(q === "en" || q === "fr" ? q : (saved || nav));
+})();
+
+/* ------------------------- inscription ------------------------- */
+const form = document.getElementById("judo");
+const msg = document.getElementById("formMsg");
+const totalEl = document.getElementById("total");
+const nightsBox = document.getElementById("nightsBox");
+const shareBox = document.getElementById("shareBox");
+
+const checked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)];
+
+function estimate(){
+  const room = form.querySelector('input[name="hebergement"]:checked');
+  const rate = room ? Number(room.dataset.rate) : 0;
+  const nights = rate ? checked("nuit").length : 0;
+  return rate * nights + BREAKFAST * checked("petit_dej").length;
+}
+
+function refresh(){
+  const room = form.querySelector('input[name="hebergement"]:checked');
+  const staying = room && room.value !== "Pas d'hébergement";
+  nightsBox.hidden = !staying;
+  shareBox.hidden = !(room && room.value === "Chambre partagée");
+  totalEl.textContent = "£" + estimate();
+}
+form.addEventListener("change", refresh);
+refresh();
+
+function collect(){
+  const fd = new FormData(form);
+  const data = { formulaire: "Stage judo" };
+  for (const k of ["nom","email","telephone","club","grade","hebergement","regime","allergies","message","site_web"]){
+    const v = (fd.get(k) || "").trim();
+    if (v) data[k] = v;
+  }
+  const room = data.hebergement;
+  if (room === "Pas d'hébergement"){
+    data.nuits = "Aucune";
+  } else {
+    data.nuits = checked("nuit").map(i => i.value).join(", ") || "Aucune";
+    if (room === "Chambre partagée"){
+      const p = (fd.get("partage_avec") || "").trim();
+      if (p) data.partage_avec = p;
+    }
+  }
+  data.petits_dejeuners = checked("petit_dej").map(i => i.value).join(", ") || "Aucun";
+  data.total_estime = "£" + estimate();
+  data.langue = document.documentElement.lang;
+  return data;
+}
+
+function show(kind, text){
+  msg.className = kind;
+  msg.textContent = text;
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!form.checkValidity()){
+    show("err", STR.needed);
+    const bad = form.querySelector(":invalid");
+    if (bad) bad.focus();
+    return;
+  }
+  const data = collect();
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  show("ok", STR.sending);
+  try {
+    const res = await fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    form.reset();
+    refresh();
+    show("ok", STR.sendingOk);
+  } catch (err) {
+    show("err", STR.sendingErr + CONTACT_EMAIL);
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

@@ -18,6 +18,23 @@ const FIELDS = [
   ["telephone", "Téléphone"],
   ["langue", "Langue du site"],
 ];
+
+/* Inscription au stage de judo (stage-judo/), reconnue a son champ « formulaire ». */
+const JUDO_FIELDS = [
+  ["nom", "Nom"],
+  ["email", "E-mail"],
+  ["telephone", "Téléphone"],
+  ["club", "Club"],
+  ["grade", "Grade"],
+  ["hebergement", "Hébergement"],
+  ["nuits", "Nuits"],
+  ["partage_avec", "Partager avec"],
+  ["petits_dejeuners", "Petits-déjeuners"],
+  ["regime", "Régime alimentaire"],
+  ["allergies", "Allergies / précisions"],
+  ["total_estime", "Total estimé (hébergement + petits-déjeuners)"],
+  ["langue", "Langue du site"],
+];
 const MAX_FIELD = 300;
 const MAX_MESSAGE = 5000;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
@@ -66,8 +83,11 @@ export default {
     /* Champ piege, invisible pour un humain : on fait comme si tout allait bien. */
     if (data.site_web) return json(200, { ok: true }, headers);
 
+    const judo = data.formulaire === "Stage judo";
+    const fields = judo ? JUDO_FIELDS : FIELDS;
+
     const clean = {};
-    for (const [k] of FIELDS) {
+    for (const [k] of fields) {
       if (data[k] != null) clean[k] = oneLine(data[k]).slice(0, MAX_FIELD);
     }
     const message = String(data.message || "").trim().slice(0, MAX_MESSAGE);
@@ -76,10 +96,12 @@ export default {
       return json(422, { ok: false, error: "missing" }, headers);
     }
 
-    const lines = FIELDS.filter(([k]) => clean[k]).map(([k, label]) => `${label} : ${clean[k]}`);
+    const lines = fields.filter(([k]) => clean[k]).map(([k, label]) => `${label} : ${clean[k]}`);
     const text = lines.join("\n") + (message ? `\n\nMessage :\n${message}\n` : "\n");
-    const subject = ["Le Clos des Clefs", clean.evenement || "Demande", clean.date, clean.nom]
-      .filter(Boolean).join(" — ");
+    const subject = judo
+      ? ["Le Clos des Clefs", "Inscription stage judo", clean.hebergement, clean.nom].filter(Boolean).join(" — ")
+      : ["Le Clos des Clefs", clean.evenement || "Demande", clean.date, clean.nom]
+          .filter(Boolean).join(" — ");
 
     try {
       await WorkerMailer.send(
