@@ -27,6 +27,7 @@ const JUDO_FIELDS = [
   ["club", "Club"],
   ["grade", "Grade"],
   ["participation", "Participation au stage"],
+  ["samedi_apres_midi", "Séance du samedi après-midi"],
   ["hebergement", "Hébergement"],
   ["nuits", "Nuits"],
   ["partage_avec", "Partager avec"],

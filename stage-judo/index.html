@@ -92,6 +92,9 @@
     font-variant-numeric:tabular-nums}
   .day li span{font-size:.97rem;color:var(--ink-soft)}
   .day li.mat span{color:var(--ink);font-weight:600}
+  .day .opt{font-family:ui-sans-serif,system-ui,sans-serif;font-style:normal;font-size:.7rem;font-weight:600;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--sage-d);background:#e8ede4;
+    padding:.12rem .45rem;border-radius:99px;white-space:nowrap;vertical-align:.1em}
 
   /* enseignants */
   .profs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.4rem}
@@ -205,7 +208,7 @@
   <div class="wrap">
     <span class="tag" data-i18n="heroTag">26 – 28 février 2027 · La Couture-Boussey, Normandie</span>
     <h1 data-i18n="heroTitle">Stage de judo du Judo Club de La Couture-Boussey</h1>
-    <p class="lede" data-i18n="heroLede">Trois jours sur le tatami avec Michel Bréban et Isabelle Bacon : quatre séances, des repas pris ensemble, et un hébergement dans le village pour nos invités du Tokei, venus de Londres.</p>
+    <p class="lede" data-i18n="heroLede">Trois jours sur le tatami avec Michel Bréban et Isabelle Bacon : quatre séances, dont une facultative, des repas pris ensemble, et un hébergement dans le village pour nos invités du Tokei, venus de Londres.</p>
     <div class="btns">
       <a class="btn btn-p" href="#inscription" data-i18n="heroCta">S'inscrire au stage</a>
     </div>
@@ -293,7 +296,7 @@
         <span class="date" data-i18n="d2date">27 février</span>
         <ol>
           <li class="mat"><span class="t">9 h 30 – 12 h</span><span data-i18n="d2a">Séance du matin</span></li>
-          <li class="mat"><span class="t">14 h – 17 h</span><span data-i18n="d2b">Séance de l'après-midi</span></li>
+          <li class="mat"><span class="t">14 h – 17 h</span><span><span data-i18n="d2b">Séance de l'après-midi</span> <em class="opt" data-i18n="optional">facultative</em></span></li>
           <li><span class="t" data-i18n="evening">Soir</span><span data-i18n="d2c">Dîner à la ferme (repas traiteur envisagé)</span></li>
         </ol>
       </div>
@@ -308,7 +311,7 @@
       </div>
     </div>
     <div class="prices" style="grid-template-columns:1fr;margin-top:2.4rem">
-      <div class="price"><b>£50</b><span data-i18n="pFee">participation au stage, par personne : les quatre séances du week-end. Les repas et l'hébergement ne sont pas compris.</span></div>
+      <div class="price"><b>£50</b><span data-i18n="pFee">participation au stage, par personne : toutes les séances du week-end, y compris celle, facultative, du samedi après-midi. Les repas et l'hébergement ne sont pas compris.</span></div>
     </div>
   </div>
 </section>
@@ -393,6 +396,16 @@
         <div class="field" style="max-width:22rem">
           <label for="grade" data-i18n="qGrade">Grade (ceinture)</label>
           <input type="text" id="grade" name="grade" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="fsSat">Samedi après-midi</legend>
+        <span class="lbl" data-i18n="qSat">La séance de 14 h à 17 h est facultative. Y participerez-vous ?</span>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="samedi_apres_midi" value="Oui" checked /><span><b data-i18n="satYes">Oui</b></span></label>
+          <label class="choice"><input type="radio" name="samedi_apres_midi" value="Non" /><span><b data-i18n="satNo">Non</b></span></label>
+          <label class="choice"><input type="radio" name="samedi_apres_midi" value="Je ne sais pas encore" /><span><b data-i18n="satMaybe">Je ne sais pas encore</b></span></label>
         </div>
       </fieldset>
 
@@ -504,7 +517,7 @@ const EN = {
   navCta:"Register",
   heroTag:"26 – 28 February 2027 · La Couture-Boussey, Normandy",
   heroTitle:"Judo weekend with the Judo Club de La Couture-Boussey",
-  heroLede:"Three days on the mat with Michel Bréban and Isabelle Bacon: four sessions, meals together, and somewhere to stay in the village for our guests from the Tokei club in London.",
+  heroLede:"Three days on the mat with Michel Bréban and Isabelle Bacon: four sessions (one of them optional), meals together, and somewhere to stay in the village for our guests from the Tokei club in London.",
 
   clubEyebrow:"The club",
   clubTitle:"A village judo club, founded in 1979",
@@ -551,7 +564,7 @@ const EN = {
   d1a_t:"around 3 pm", d1a:"Arrival and settling in",
   d1b:"First session", evening:"Evening", d1c:"Dinner",
   d2:"Saturday", d2date:"27 February",
-  d2a:"Morning session", d2b:"Afternoon session",
+  d2a:"Morning session", d2b:"Afternoon session", optional:"optional",
   d2c:"Dinner at the farm (catered meal planned)",
   d3:"Sunday", d3date:"28 February",
   d3a:"Final session", noon:"Lunchtime", d3b:"Lunch",
@@ -563,7 +576,7 @@ const EN = {
   pShared:"per night, shared room",
   pSolo:"per night, single room",
   pBreakfast:"per breakfast, Saturday and Sunday",
-  pFee:"weekend fee, per person: all four sessions. Meals and accommodation are not included.",
+  pFee:"weekend fee, per person: every session of the weekend, including the optional Saturday afternoon. Meals and accommodation are not included.",
 
   regEyebrow:"Registration",
   regTitle:"Book your place",
@@ -576,6 +589,8 @@ const EN = {
   rNone:"No accommodation needed", rNoneSub:"I'm staying elsewhere",
   qNights:"Nights", nFri:"Friday 26 February", nSat:"Saturday 27 February",
   qShare:"Who would you like to share with? (optional)",
+  fsSat:"Saturday afternoon", qSat:"The 2 pm – 5 pm session is optional. Will you take part?",
+  satYes:"Yes", satNo:"No", satMaybe:"Not sure yet",
   fsBreakfast:"Breakfast", bSat:"Saturday 27 February", bSun:"Sunday 28 February",
   fsDiet:"Meals",
   qDiet:"Dietary requirements",
@@ -665,7 +680,7 @@ refresh();
 function collect(){
   const fd = new FormData(form);
   const data = { formulaire: "Stage judo" };
-  for (const k of ["nom","email","telephone","club","grade","hebergement","regime","allergies","message","site_web"]){
+  for (const k of ["nom","email","telephone","club","grade","samedi_apres_midi","hebergement","regime","allergies","message","site_web"]){
     const v = (fd.get(k) || "").trim();
     if (v) data[k] = v;
   }
