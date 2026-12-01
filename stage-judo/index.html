@@ -61,7 +61,9 @@
   .hero .lede{color:rgba(255,255,255,.92)}
   .hero.plain{min-height:0;background:#2b2722;padding-top:clamp(4rem,10vw,7rem)}
   .hero.plain::after{display:none}
-  .hero.plain .wrap{width:100%}
+  .hero .wrap{width:100%}
+  /* la colonne ne s'elargit pas au contenu ; de l'air sous l'en-tete */
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:clamp(5rem,10vw,7rem)}
   .tag{display:inline-block;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.74rem;
     font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#fff;
     background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
@@ -100,6 +102,9 @@
     letter-spacing:.1em;text-transform:uppercase;color:var(--sage);display:block;margin-bottom:1rem}
   .prof p{font-size:.98rem;color:var(--ink-soft)}
   .prof p:last-child{margin-bottom:0}
+  /* photo en tete de carte, bord a bord */
+  .prof .photo{display:block;width:calc(100% + 3rem);max-width:none;height:auto;aspect-ratio:3/2;object-fit:cover;
+    margin:-1.6rem -1.5rem 1.4rem;border-radius:11px 11px 0 0}
   .split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
   @media(max-width:840px){.split{grid-template-columns:1fr}}
   .figure img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 40px -18px rgba(43,39,34,.45)}
@@ -174,7 +179,11 @@
 
 <main>
 
-<section class="hero plain">
+<section class="hero">
+  <picture>
+    <source type="image/webp" sizes="100vw" srcset="../images/dojo-isabelle-bacon-900.webp 900w, ../images/dojo-isabelle-bacon-1320.webp 1320w" />
+    <img src="../images/dojo-isabelle-bacon.jpg" width="1320" height="1049" decoding="async" fetchpriority="high" style="object-position:center 45%" alt="Le dojo du Complexe sportif Isabelle Bacon, à La Couture-Boussey" />
+  </picture>
   <div class="wrap">
     <span class="tag" data-i18n="heroTag">26 – 28 février 2027 · La Couture-Boussey, Normandie</span>
     <h1 data-i18n="heroTitle">Stage de judo du Judo Club de La Couture-Boussey</h1>
@@ -202,12 +211,20 @@
     <h2 data-i18n="profTitle">Vos enseignants pour le week-end</h2>
     <div class="profs">
       <article class="prof">
+        <picture>
+          <source type="image/webp" srcset="../images/michel-breban.webp" />
+          <img class="photo" src="../images/michel-breban.jpg" width="418" height="438" loading="lazy" decoding="async" style="object-position:center 20%" alt="Michel Bréban accueilli par une haie d'honneur de judokas du club" />
+        </picture>
         <h3>Michel Bréban</h3>
         <span class="role" data-i18n="mbRole">Fondateur du club · enseignant diplômé d'État</span>
         <p data-i18n="mbP1">Michel Bréban fonde le judo club de Bueil le 10 octobre 1979. Le club grandit avec lui : au gymnase intercommunal d'Ézy en 1984, dans un dojo à La Couture-Boussey en 1990, avec un deuxième club à Anet en 1997, puis en 2000 avec l'ouverture du complexe sportif de La Couture-Boussey et la création du JAC-27.</p>
         <p data-i18n="mbP2">De 1979 à 2000, son club forme 25 ceintures noires et remporte huit titres nationaux. C'est avec lui qu'Isabelle Bacon a commencé le judo, en 1992.</p>
       </article>
       <article class="prof">
+        <picture>
+          <source type="image/webp" sizes="(max-width:840px) 100vw, 540px" srcset="../images/isabelle-bacon-900.webp 900w, ../images/isabelle-bacon-1800.webp 1800w" />
+          <img class="photo" src="../images/isabelle-bacon.jpg" width="1800" height="1146" loading="lazy" decoding="async" alt="Isabelle Bacon en compétition" />
+        </picture>
         <h3>Isabelle Bacon</h3>
         <span class="role" data-i18n="ibRole">5ᵉ dan · championne du monde de ju-jitsu</span>
         <p data-i18n="ibP1">Isabelle Bacon débute le judo en 1992 à Ézy-sur-Eure, avec Michel Bréban. Ceinture noire en 1995, 5ᵉ dan depuis 2014, titulaire du brevet d'État, elle est championne de France de judo (D3) en 1997 avant de se tourner vers le ju-jitsu.</p>
@@ -252,6 +269,9 @@
           <li><span class="t" data-i18n="d3c_t">vers 15 h</span><span data-i18n="d3c">Départ, retour vers Londres</span></li>
         </ol>
       </div>
+    </div>
+    <div class="prices" style="grid-template-columns:1fr;margin-top:2.4rem">
+      <div class="price"><b>£50</b><span data-i18n="pFee">participation au stage, par personne : les quatre séances du week-end. Les repas et l'hébergement ne sont pas compris.</span></div>
     </div>
   </div>
 </section>
@@ -378,8 +398,8 @@
       </div>
 
       <div class="total" aria-live="polite">
-        <div><span data-i18n="totalLbl">Hébergement et petits-déjeuners</span><small data-i18n="totalSub">Estimation, confirmée avec votre réservation</small></div>
-        <b id="total">£60</b>
+        <div><span data-i18n="totalLbl">Total estimé</span><small data-i18n="totalSub">Stage (£50), hébergement et petits-déjeuners, confirmé avec votre réservation</small></div>
+        <b id="total">£110</b>
       </div>
 
       <!-- Champ piege : invisible et ignore par un humain, rempli par les robots. -->
@@ -411,6 +431,7 @@
    qui reconnait une inscription au stage a son champ « formulaire ». */
 const FORM_ENDPOINT = "https://api.leclosdesclefs.com/";
 const CONTACT_EMAIL = "jb@musichackspace.org";
+const FEE = 50;          /* participation au stage, par personne */
 const BREAKFAST = 10;
 
 /* ---------------------------- i18n ----------------------------
@@ -458,6 +479,7 @@ const EN = {
   pShared:"per night, shared room",
   pSolo:"per night, single room",
   pBreakfast:"per breakfast, Saturday and Sunday",
+  pFee:"weekend fee, per person: all four sessions. Meals and accommodation are not included.",
 
   regEyebrow:"Registration",
   regTitle:"Book your place",
@@ -477,7 +499,7 @@ const EN = {
   dHalal:"Halal", dKosher:"Kosher", dPork:"No pork", dOther:"Other (please give details below)",
   qAllergies:"Allergies, intolerances or other details",
   qMessage:"Anything else we should know? (optional)",
-  totalLbl:"Accommodation and breakfasts", totalSub:"Estimate, confirmed with your booking",
+  totalLbl:"Estimated total", totalSub:"Weekend fee (£50), accommodation and breakfasts, confirmed with your booking",
   submit:"Send my registration",
   privacy:"Your details are used only to organise the weekend. They are never sold or shared.",
   footTitle:"Judo weekend, 26 – 28 February 2027",
@@ -539,7 +561,7 @@ function estimate(){
   const room = form.querySelector('input[name="hebergement"]:checked');
   const rate = room ? Number(room.dataset.rate) : 0;
   const nights = rate ? checked("nuit").length : 0;
-  return rate * nights + BREAKFAST * checked("petit_dej").length;
+  return FEE + rate * nights + BREAKFAST * checked("petit_dej").length;
 }
 
 function refresh(){
@@ -570,6 +592,7 @@ function collect(){
     }
   }
   data.petits_dejeuners = checked("petit_dej").map(i => i.value).join(", ") || "Aucun";
+  data.participation = "£" + FEE;
   data.total_estime = "£" + estimate();
   data.langue = document.documentElement.lang;
   return data;

@@ -26,13 +26,14 @@ const JUDO_FIELDS = [
   ["telephone", "Téléphone"],
   ["club", "Club"],
   ["grade", "Grade"],
+  ["participation", "Participation au stage"],
   ["hebergement", "Hébergement"],
   ["nuits", "Nuits"],
   ["partage_avec", "Partager avec"],
   ["petits_dejeuners", "Petits-déjeuners"],
   ["regime", "Régime alimentaire"],
   ["allergies", "Allergies / précisions"],
-  ["total_estime", "Total estimé (hébergement + petits-déjeuners)"],
+  ["total_estime", "Total estimé (stage + hébergement + petits-déjeuners)"],
   ["langue", "Langue du site"],
 ];
 const MAX_FIELD = 300;
