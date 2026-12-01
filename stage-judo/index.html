@@ -110,6 +110,14 @@
   .figure img{width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 14px 40px -18px rgba(43,39,34,.45)}
   picture{display:contents}
 
+  /* disciplines */
+  .disc{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.8rem,1.8vw,1.2rem);margin-top:2rem}
+  @media(max-width:1000px){.disc{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:640px){.disc{grid-template-columns:1fr 1fr}}
+  .disc div{border-top:2px solid var(--sage);padding-top:.75rem}
+  .disc b{display:block;font-size:1.05rem;margin-bottom:.25rem}
+  .disc span{display:block;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.84rem;line-height:1.45;color:var(--ink-soft)}
+
   /* tarifs */
   .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.2rem}
   @media(max-width:760px){.prices{grid-template-columns:1fr}}
@@ -249,8 +257,16 @@
 <section id="programme">
   <div class="wrap">
     <span class="eyebrow" data-i18n="progEyebrow">Programme</span>
-    <h2 data-i18n="progTitle">Trois jours sur le tatami</h2>
-    <p class="lede" data-i18n="progLede">Les horaires sont donnés à titre indicatif et pourront être ajustés avec le club.</p>
+    <h2 data-i18n="progTitle">Quatre séances, cinq disciplines</h2>
+    <p class="lede" data-i18n="progLede">Le week-end est une découverte de ce qui fait la spécialité du club : au fil des séances, Michel Bréban et Isabelle Bacon proposent des cours de judo, de jiu-jitsu brésilien, de ju-jitsu fight, de ju-jitsu duo et de self-défense.</p>
+    <div class="disc">
+      <div><b data-i18n="dsJudo">Judo</b><span data-i18n="dsJudoP">Projections et travail au sol, la base de tout le week-end.</span></div>
+      <div><b data-i18n="dsJjb">Jiu-jitsu brésilien</b><span data-i18n="dsJjbP">Le combat au sol : contrôles, clés et étranglements.</span></div>
+      <div><b data-i18n="dsFight">Ju-jitsu fight</b><span data-i18n="dsFightP">Le combat du ju-jitsu : frappes, saisies et projections, puis le sol.</span></div>
+      <div><b data-i18n="dsDuo">Ju-jitsu duo</b><span data-i18n="dsDuoP">À deux, des enchaînements de défenses face à des attaques imposées.</span></div>
+      <div><b data-i18n="dsSelf">Self-défense</b><span data-i18n="dsSelfP">Des réponses simples et efficaces aux situations de la vie réelle.</span></div>
+    </div>
+    <p class="note" style="margin-top:1.6rem" data-i18n="progNote">Les horaires sont donnés à titre indicatif et pourront être ajustés avec le club.</p>
 
     <div class="days">
       <div class="day">
@@ -476,8 +492,14 @@ const EN = {
   heroCta:"Register for the weekend",
 
   progEyebrow:"Programme",
-  progTitle:"Three days on the mat",
-  progLede:"Times are a guide and may be adjusted with the club.",
+  progTitle:"Four sessions, five disciplines",
+  progLede:"The weekend is a taster of what the club specialises in: across the sessions, Michel Bréban and Isabelle Bacon teach judo, Brazilian jiu-jitsu, ju-jitsu fighting, ju-jitsu duo and self-defence.",
+  dsJudo:"Judo", dsJudoP:"Throws and groundwork, the foundation of the whole weekend.",
+  dsJjb:"Brazilian jiu-jitsu", dsJjbP:"Fighting on the ground: holds, joint locks and chokes.",
+  dsFight:"Ju-jitsu fighting", dsFightP:"Ju-jitsu's combat format: strikes, grips and throws, then groundwork.",
+  dsDuo:"Ju-jitsu duo", dsDuoP:"In pairs, sequences of defences against set attacks.",
+  dsSelf:"Self-defence", dsSelfP:"Simple, effective responses to real-life situations.",
+  progNote:"Times are a guide and may be adjusted with the club.",
   d1:"Friday", d1date:"26 February",
   d1a_t:"around 3 pm", d1a:"Arrival and settling in",
   d1b:"First session", evening:"Evening", d1c:"Dinner",
