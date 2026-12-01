@@ -118,6 +118,16 @@
   .disc b{display:block;font-size:1.05rem;margin-bottom:.25rem}
   .disc span{display:block;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.84rem;line-height:1.45;color:var(--ink-soft)}
 
+  /* le village : trois cartes avec lien */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.4rem}
+  @media(max-width:900px){.cards{grid-template-columns:1fr}}
+  .cards article{background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.5rem 1.4rem;
+    display:flex;flex-direction:column}
+  .cards h3{margin-bottom:.4rem}
+  .cards p{font-size:.95rem;color:var(--ink-soft)}
+  .cards a{margin-top:auto;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.9rem;font-weight:600;text-decoration:none}
+  .cards a:hover{text-decoration:underline}
+
   /* tarifs */
   .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.2rem}
   @media(max-width:760px){.prices{grid-template-columns:1fr}}
@@ -324,6 +334,31 @@
   </div>
 </section>
 
+<section id="village">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="vlEyebrow">Le village</span>
+    <h2 data-i18n="vlTitle">La Couture-Boussey, le village des instruments à vent</h2>
+    <p class="lede" data-i18n="vlLede">Depuis le XVIIᵉ siècle, La Couture-Boussey fabrique des flûtes, des hautbois et des clarinettes. Hotteterre, Lot, Godfroy, Buffet : les dynasties de facteurs nées ici ont équipé les orchestres de Paris, de Londres et de New York.</p>
+    <div class="cards">
+      <article>
+        <h3 data-i18n="vl1t">L'histoire du village</h3>
+        <p data-i18n="vl1p">Google Arts &amp; Culture raconte en images l'histoire de La Couture-Boussey et de ses familles de facteurs d'instruments.</p>
+        <a href="https://artsandculture.google.com/story/yAUhABta3jHmLg?hl=fr" data-href-en="https://artsandculture.google.com/story/yAUhABta3jHmLg?hl=en" target="_blank" rel="noopener" data-i18n="vl1a">Lire l'article →</a>
+      </article>
+      <article>
+        <h3 data-i18n="vl2t">Le Musée des instruments à vent</h3>
+        <p data-i18n="vl2p">Fondé en 1888 par les ouvriers facteurs du village et labellisé Musée de France, il conserve instruments, archives, outils et machines. Il ferme une partie de l'hiver : vérifiez ses horaires avant de venir.</p>
+        <a href="https://www.lemiv.fr/" target="_blank" rel="noopener" data-i18n="vl2a">Le site du musée →</a>
+      </article>
+      <article>
+        <h3 data-i18n="vl3t">Giverny</h3>
+        <p data-i18n="vl3p">À une trentaine de kilomètres, la maison et les jardins de Claude Monet. Ils ouvrent du printemps à l'automne ; le village de Giverny se visite toute l'année.</p>
+        <a href="https://fondation-monet.com/" target="_blank" rel="noopener" data-i18n="vl3a">La Fondation Claude Monet →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- Les valeurs envoyees sont en francais et ne changent pas avec la langue
      affichee : chaque inscription arrive lisible, comme sur la page d'accueil. -->
 <section id="inscription">
@@ -480,6 +515,18 @@ const EN = {
   tkTitle:"The Tokei, from London",
   tkLede:"For this weekend the club welcomes judoka from the Tokei in London. The Tokei began in 1975 as a community martial arts centre, offering judo and karate classes to local young people. Its name is Japanese for \u201cfighting cockerel\u201d, a nod to one of its first sponsors. After several moves the club settled near London Bridge station, where it now teaches judo, Brazilian jiu-jitsu, aikido and karate.",
   tkLink:"Judo at the Tokei →",
+  vlEyebrow:"The village",
+  vlTitle:"La Couture-Boussey, the village of wind instruments",
+  vlLede:"Since the 17th century La Couture-Boussey has made flutes, oboes and clarinets. Hotteterre, Lot, Godfroy, Buffet: the instrument-making dynasties born here supplied the orchestras of Paris, London and New York.",
+  vl1t:"The village's story",
+  vl1p:"Google Arts &amp; Culture tells the story of La Couture-Boussey and its instrument-making families in pictures.",
+  vl1a:"Read the article →",
+  vl2t:"The Museum of Wind Instruments",
+  vl2p:"Founded in 1888 by the village's instrument makers and listed as a Musée de France, it holds instruments, archives, tools and machinery. It closes for part of the winter, so check its opening times before you go.",
+  vl2a:"The museum's website →",
+  vl3t:"Giverny",
+  vl3p:"About 30 km away, Claude Monet's house and gardens. They open from spring to autumn; the village of Giverny can be visited all year round.",
+  vl3a:"Fondation Claude Monet →",
   profEyebrow:"The instructors",
   profTitle:"Your instructors for the weekend",
   mbRole:"Club founder · state-qualified instructor",
@@ -568,6 +615,10 @@ function setLang(lang){
   NODES.forEach(n => { const v = dict[n.dataset.i18n]; if (v !== undefined) n.innerHTML = v; });
   STR = lang === "en" ? EN : FR_EXTRA;
   document.documentElement.lang = lang;
+  document.querySelectorAll("a[data-href-en]").forEach(a => {
+    if (!a.dataset.hrefFr) a.dataset.hrefFr = a.getAttribute("href");
+    a.href = lang === "en" ? a.dataset.hrefEn : a.dataset.hrefFr;
+  });
   document.title = STR.metaTitle;
   document.querySelectorAll(".lang button").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
