@@ -27,7 +27,7 @@
   p{margin:0 0 1em}
   a{color:var(--sage-d)}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
-  section{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line);scroll-margin-top:62px}
+  section{padding:clamp(3.5rem,8vw,6rem) 0;border-top:1px solid var(--line);scroll-margin-top:108px}
   .eyebrow{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.76rem;font-weight:600;
     letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin-bottom:.9rem;display:block}
   .lede{font-size:clamp(1.1rem,2vw,1.32rem);color:var(--ink-soft);max-width:42rem}
@@ -122,7 +122,7 @@
   .disc span{display:block;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.84rem;line-height:1.45;color:var(--ink-soft)}
 
   /* le village : trois cartes avec lien */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.4rem}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.4rem}
   @media(max-width:900px){.cards{grid-template-columns:1fr}}
   .cards article{background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.5rem 1.4rem;
     display:flex;flex-direction:column}
@@ -130,6 +130,40 @@
   .cards p{font-size:.95rem;color:var(--ink-soft)}
   .cards a{margin-top:auto;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.9rem;font-weight:600;text-decoration:none}
   .cards a:hover{text-decoration:underline}
+  .cards .how{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.84rem;color:var(--ink);
+    background:var(--paper-2);border-radius:8px;padding:.55rem .75rem;margin:0 0 1rem}
+  .cards .links{margin-top:auto;display:flex;flex-direction:column;gap:.35rem}
+  .budget{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,3rem);align-items:start;margin-top:2.6rem}
+  @media(max-width:840px){.budget{grid-template-columns:1fr}}
+  .budget table{width:100%;border-collapse:collapse;font-family:ui-sans-serif,system-ui,sans-serif;font-size:.9rem;background:#fff;
+    border:1px solid var(--line);border-radius:11px;overflow:hidden}
+  .budget td{padding:.6rem .9rem;border-top:1px solid var(--line)}
+  .budget tr:first-child td{border-top:0}
+  .budget td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .budget tr.sum td{font-weight:700;background:var(--paper-2)}
+  .headline{background:#2b2722;color:#f0ece5;border-radius:11px;padding:1.5rem 1.5rem 1.3rem}
+  .headline b{display:block;font-size:clamp(1.9rem,3.6vw,2.6rem);line-height:1.1;color:#fff;margin:.3rem 0 .5rem}
+  .headline p{margin:0;font-size:.95rem;color:rgba(240,236,229,.82)}
+  .headline .eyebrow{color:#a9b69f}
+
+  /* qui vient ? */
+  .counts{display:flex;flex-wrap:wrap;gap:1.6rem 2.6rem;margin:2rem 0 2.2rem}
+  .counts div{border-left:2px solid var(--sage);padding-left:1rem}
+  .counts b{display:block;font-size:clamp(1.8rem,3.4vw,2.4rem);line-height:1.1}
+  .counts span{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.84rem;color:var(--ink-soft)}
+  .who{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.6rem)}
+  @media(max-width:760px){.who{grid-template-columns:1fr}}
+  .who > div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.3rem 1.4rem}
+  .who h3{font-size:1.05rem;margin-bottom:.8rem}
+  .who ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+  .who li{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.86rem;background:var(--paper-2);
+    border-radius:99px;padding:.3rem .75rem}
+  .who li.paid{background:#e8ede4;color:var(--sage-d);font-weight:600}
+  .who li small{font-weight:400;color:var(--ink-soft);margin-left:.3rem}
+  .who .empty{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.88rem;color:var(--ink-soft);margin:0}
+  .wa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-top:1.6rem;
+    background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.1rem 1.4rem}
+  .wa p{margin:0;font-size:.97rem;color:var(--ink-soft);max-width:38rem}
 
   /* tarifs */
   .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.2rem}
@@ -159,6 +193,32 @@
   .choice b{font-weight:600}
   .choice small{display:block;color:var(--ink-soft);font-size:.82rem;margin-top:.1rem}
   .choice .p{margin-left:auto;font-weight:600;white-space:nowrap;padding-left:.8rem}
+  .summary{background:var(--paper-2);padding:clamp(2.2rem,5vw,3.2rem) 0;border-top:0}
+  .glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+  @media(max-width:960px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.glance{grid-template-columns:1fr}}
+  .glance a{display:flex;flex-direction:column;gap:.2rem;background:#fff;border:1px solid var(--line);border-radius:11px;
+    padding:1rem 1.1rem;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+  .glance a:hover{border-color:var(--sage);transform:translateY(-2px)}
+  .glance span{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+  .glance b{font-size:1.08rem;line-height:1.3}
+  .glance small{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.8rem;line-height:1.45;color:var(--ink-soft)}
+  .glance a.go{background:var(--sage);border-color:var(--sage);color:#fff}
+  .glance a.go span,.glance a.go small{color:rgba(255,255,255,.88)}
+  .jump{margin:0;display:block;position:sticky;top:62px;z-index:40;background:rgba(251,249,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .jump .wrap{display:flex;gap:.3rem;overflow-x:auto;scrollbar-width:none;padding-top:.45rem;padding-bottom:.45rem}
+  .jump .wrap::-webkit-scrollbar{display:none}
+  .jump a{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.82rem;white-space:nowrap;text-decoration:none;color:var(--ink-soft);
+    padding:.3rem .7rem;border-radius:99px}
+  .jump a:hover{color:var(--sage-d);background:#fff}
+  .jump a.on{background:var(--sage);color:#fff}
+  .taxis{margin-top:2.2rem;background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.4rem 1.4rem 1.1rem}
+  .taxis h3{margin-bottom:.35rem}
+  .taxis p{font-size:.95rem;color:var(--ink-soft)}
+  .taxis ul{list-style:none;margin:0 0 .8rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem 1.4rem;
+    font-family:ui-sans-serif,system-ui,sans-serif;font-size:.9rem}
+  .taxis li b{display:block}
+  .taxis li a{font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums}
   .note{font-family:ui-sans-serif,system-ui,sans-serif;font-size:.84rem;color:var(--ink-soft)}
   .total{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
     background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem 1.15rem;margin:0 0 1.4rem;
@@ -208,61 +268,27 @@
   <div class="wrap">
     <span class="tag" data-i18n="heroTag">26 – 28 février 2027 · La Couture-Boussey, Normandie</span>
     <h1 data-i18n="heroTitle">Stage de judo du Judo Club de La Couture-Boussey</h1>
-    <p class="lede" data-i18n="heroLede">Trois jours sur le tatami avec Michel Bréban et Isabelle Bacon : quatre séances, dont une facultative, des repas pris ensemble, et un hébergement dans le village pour nos invités du Tokei, venus de Londres.</p>
+    <p class="lede" data-i18n="heroLede">Trois jours sur le tatami avec Michel Bréban et Isabelle Bacon : quatre séances, dont une facultative, des repas pris ensemble, et un hébergement dans le village pour nos invités du Tokei, venus de Londres. Les accompagnants qui ne pratiquent pas sont les bienvenus.</p>
     <div class="btns">
       <a class="btn btn-p" href="#inscription" data-i18n="heroCta">S'inscrire au stage</a>
     </div>
   </div>
 </section>
 
-<section id="club">
-  <div class="wrap">
-    <span class="eyebrow" data-i18n="clubEyebrow">Le club</span>
-    <h2 data-i18n="clubTitle">Un club de judo du village, né en 1979</h2>
-    <p class="lede" data-i18n="clubLede">Le Judo Club de La Couture-Boussey fait partie du JAC-27, Judo Alliance Compétit'Eure, qui réunit les clubs d'Anet, de La Couture-Boussey et d'Ézy-sur-Eure. Son histoire commence en 1979, quand Michel Bréban fonde un club de judo à Bueil. Depuis 2000, le club s'entraîne au Complexe sportif Isabelle Bacon, rue d'Ézy, où l'on pratique le judo et le ju-jitsu, en loisir comme en compétition.</p>
-    <div class="btns">
-      <a class="btn btn-o" href="http://alliance27.judo.gym.free.fr/" target="_blank" rel="noopener" data-i18n="clubLink">Visiter le site du club →</a>
-    </div>
-  </div>
-</section>
+<nav class="jump" aria-label="Sections de la page"><div class="wrap"><a href="#programme" data-i18n="jProg">Programme</a><a href="#enseignants" data-i18n="jProf">Enseignants</a><a href="#hebergement" data-i18n="jStay">Hébergement</a><a href="#venir" data-i18n="jGo">Venir</a><a href="#sorties" data-i18n="jPlus">Accompagnants</a><a href="#participants" data-i18n="jWho">Qui vient ?</a><a href="#inscription" data-i18n="jReg">Inscription</a><a href="#club" data-i18n="jClub">Le club</a><a href="#tokei" data-i18n="jTokei">Le Tokei</a><a href="#village" data-i18n="jVillage">Le village</a></div></nav>
 
-<section id="enseignants" style="background:var(--paper-2)">
+<section class="summary" aria-labelledby="glanceT">
   <div class="wrap">
-    <span class="eyebrow" data-i18n="profEyebrow">Les enseignants</span>
-    <h2 data-i18n="profTitle">Vos enseignants pour le week-end</h2>
-    <div class="profs">
-      <article class="prof">
-        <picture>
-          <source type="image/webp" srcset="../images/michel-breban.webp" />
-          <img class="photo" src="../images/michel-breban.jpg" width="418" height="438" loading="lazy" decoding="async" style="object-position:center 20%" alt="Michel Bréban accueilli par une haie d'honneur de judokas du club" />
-        </picture>
-        <h3>Michel Bréban</h3>
-        <span class="role" data-i18n="mbRole">Fondateur du club · enseignant diplômé d'État</span>
-        <p data-i18n="mbP1">Michel Bréban fonde le judo club de Bueil le 10 octobre 1979. Le club grandit avec lui : au gymnase intercommunal d'Ézy en 1984, dans un dojo à La Couture-Boussey en 1990, avec un deuxième club à Anet en 1997, puis en 2000 avec l'ouverture du complexe sportif de La Couture-Boussey et la création du JAC-27.</p>
-        <p data-i18n="mbP2">De 1979 à 2000, son club forme 25 ceintures noires et remporte huit titres nationaux. C'est avec lui qu'Isabelle Bacon a commencé le judo, en 1992.</p>
-      </article>
-      <article class="prof">
-        <picture>
-          <source type="image/webp" sizes="(max-width:840px) 100vw, 540px" srcset="../images/isabelle-bacon-900.webp 900w, ../images/isabelle-bacon-1800.webp 1800w" />
-          <img class="photo" src="../images/isabelle-bacon.jpg" width="1800" height="1146" loading="lazy" decoding="async" alt="Isabelle Bacon en compétition" />
-        </picture>
-        <h3>Isabelle Bacon</h3>
-        <span class="role" data-i18n="ibRole">5ᵉ dan · championne du monde de ju-jitsu</span>
-        <p data-i18n="ibP1">Isabelle Bacon débute le judo en 1992 à Ézy-sur-Eure, avec Michel Bréban. Ceinture noire en 1995, 5ᵉ dan depuis 2014, titulaire du brevet d'État, elle est championne de France de judo (D3) en 1997 avant de se tourner vers le ju-jitsu.</p>
-        <p data-i18n="ibP2">En ju-jitsu combat, elle est championne du monde en individuel en 2002 à Punta del Este et en 2006 à Rotterdam, et par équipe en 2002. Sur douze championnats du monde et deux Jeux mondiaux, elle totalise cinq titres mondiaux, dont deux comme entraîneur de l'équipe de France, à Malmö en 2018 et à Abu Dhabi en 2019, deux titres de vice-championne du monde et cinq médailles de bronze.</p>
-        <p data-i18n="ibP3">Le complexe sportif de La Couture-Boussey porte son nom. Elle y enseigne le judo, le ju-jitsu, le fight, l'expression technique et le jiu-jitsu brésilien.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="tokei">
-  <div class="wrap">
-    <span class="eyebrow" data-i18n="tkEyebrow">Nos invités</span>
-    <h2 data-i18n="tkTitle">Le Tokei, de Londres</h2>
-    <p class="lede" data-i18n="tkLede">Pour ce week-end, le club accueille les judokas du Tokei, venus de Londres. Le Tokei est né en 1975 comme centre d'arts martiaux de quartier, avec des cours de judo et de karaté pour les jeunes du voisinage. Son nom signifie « coq de combat » en japonais, en hommage à l'un de ses premiers sponsors. Après plusieurs déménagements, le club s'est installé près de la gare de London Bridge, où l'on pratique aujourd'hui le judo, le jiu-jitsu brésilien, l'aïkido et le karaté.</p>
-    <div class="btns">
-      <a class="btn btn-o" href="https://www.tokeicentre.org/tokei%20fitness%20centre%20judo%20classes.php?id=3&amp;group=Judo" target="_blank" rel="noopener" data-i18n="tkLink">Le judo au Tokei →</a>
+    <span class="eyebrow" id="glanceT" data-i18n="gEyebrow">L'essentiel</span>
+    <div class="glance">
+      <a href="#programme"><span data-i18n="gWhen">Quand</span><b data-i18n="gWhenB">26 – 28 février 2027</b><small data-i18n="gWhenS">Arrivée le vendredi vers 15 h, départ le dimanche vers 15 h</small></a>
+      <a href="#venir"><span data-i18n="gWhere">Où</span><b data-i18n="gWhereB">La Couture-Boussey, Normandie</b><small data-i18n="gWhereS">Complexe sportif Isabelle Bacon. Gare de Bueil à 6 km, à 1 h de Paris Saint-Lazare</small></a>
+      <a href="#programme"><span data-i18n="gWhat">Au programme</span><b data-i18n="gWhatB">4 séances découverte</b><small data-i18n="gWhatS">Judo, BJJ, ju-jitsu fight, ju-jitsu duo, self-défense. Samedi après-midi facultatif</small></a>
+      <a href="#enseignants"><span data-i18n="gWho">Avec</span><b data-i18n="gWhoB">Michel Bréban et Isabelle Bacon</b><small data-i18n="gWhoS">Pour nos invités du Tokei, venus de Londres</small></a>
+      <a href="#inscription"><span data-i18n="gFee">Stage</span><b data-i18n="gFeeB">£50 par judoka</b><small data-i18n="gFeeS">Accompagnants bienvenus, sans frais de stage</small></a>
+      <a href="#hebergement"><span data-i18n="gStay">Dormir</span><b data-i18n="gStayB">£30 la nuit, chambre partagée</b><small data-i18n="gStayS">£50 en chambre individuelle. Petit-déjeuner £10, pour tous</small></a>
+      <a href="#venir"><span data-i18n="gBudget">Budget</span><b data-i18n="gBudgetB">£200 – 330 par judoka</b><small data-i18n="gBudgetS">Voyage compris, hors dîners et déjeuner du dimanche</small></a>
+      <a class="go" href="#inscription"><span data-i18n="gBook">Réserver</span><b data-i18n="gBookB">Formulaire en ligne</b><small data-i18n="gBookS">Confirmation par e-mail, paiement par virement britannique</small></a>
     </div>
   </div>
 </section>
@@ -316,7 +342,37 @@
   </div>
 </section>
 
-<section id="hebergement" style="background:var(--paper-2)">
+<section id="enseignants" style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="profEyebrow">Les enseignants</span>
+    <h2 data-i18n="profTitle">Vos enseignants pour le week-end</h2>
+    <div class="profs">
+      <article class="prof">
+        <picture>
+          <source type="image/webp" srcset="../images/michel-breban.webp" />
+          <img class="photo" src="../images/michel-breban.jpg" width="418" height="438" loading="lazy" decoding="async" style="object-position:center 20%" alt="Michel Bréban accueilli par une haie d'honneur de judokas du club" />
+        </picture>
+        <h3>Michel Bréban</h3>
+        <span class="role" data-i18n="mbRole">Fondateur du club · enseignant diplômé d'État</span>
+        <p data-i18n="mbP1">Michel Bréban fonde le judo club de Bueil le 10 octobre 1979. Le club grandit avec lui : au gymnase intercommunal d'Ézy en 1984, dans un dojo à La Couture-Boussey en 1990, avec un deuxième club à Anet en 1997, puis en 2000 avec l'ouverture du complexe sportif de La Couture-Boussey et la création du JAC-27.</p>
+        <p data-i18n="mbP2">De 1979 à 2000, son club forme 25 ceintures noires et remporte huit titres nationaux. C'est avec lui qu'Isabelle Bacon a commencé le judo, en 1992.</p>
+      </article>
+      <article class="prof">
+        <picture>
+          <source type="image/webp" sizes="(max-width:840px) 100vw, 540px" srcset="../images/isabelle-bacon-900.webp 900w, ../images/isabelle-bacon-1800.webp 1800w" />
+          <img class="photo" src="../images/isabelle-bacon.jpg" width="1800" height="1146" loading="lazy" decoding="async" alt="Isabelle Bacon en compétition" />
+        </picture>
+        <h3>Isabelle Bacon</h3>
+        <span class="role" data-i18n="ibRole">5ᵉ dan · championne du monde de ju-jitsu</span>
+        <p data-i18n="ibP1">Isabelle Bacon débute le judo en 1992 à Ézy-sur-Eure, avec Michel Bréban. Ceinture noire en 1995, 5ᵉ dan depuis 2014, titulaire du brevet d'État, elle est championne de France de judo (D3) en 1997 avant de se tourner vers le ju-jitsu.</p>
+        <p data-i18n="ibP2">En ju-jitsu combat, elle est championne du monde en individuel en 2002 à Punta del Este et en 2006 à Rotterdam, et par équipe en 2002. Sur douze championnats du monde et deux Jeux mondiaux, elle totalise cinq titres mondiaux, dont deux comme entraîneur de l'équipe de France, à Malmö en 2018 et à Abu Dhabi en 2019, deux titres de vice-championne du monde et cinq médailles de bronze.</p>
+        <p data-i18n="ibP3">Le complexe sportif de La Couture-Boussey porte son nom. Elle y enseigne le judo, le ju-jitsu, le fight, l'expression technique et le jiu-jitsu brésilien.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="hebergement">
   <div class="wrap split">
     <div>
       <span class="eyebrow" data-i18n="stayEyebrow">Pour ceux qui voyagent</span>
@@ -337,27 +393,134 @@
   </div>
 </section>
 
-<section id="village">
+<section id="venir" style="background:var(--paper-2)">
   <div class="wrap">
-    <span class="eyebrow" data-i18n="vlEyebrow">Le village</span>
-    <h2 data-i18n="vlTitle">La Couture-Boussey, le village des instruments à vent</h2>
-    <p class="lede" data-i18n="vlLede">Depuis le XVIIᵉ siècle, La Couture-Boussey fabrique des flûtes, des hautbois et des clarinettes. Hotteterre, Lot, Godfroy, Buffet : les dynasties de facteurs nées ici ont équipé les orchestres de Paris, de Londres et de New York.</p>
+    <span class="eyebrow" data-i18n="goEyebrow">Venir depuis Londres</span>
+    <h2 data-i18n="goTitle">Le plus simple et le moins cher</h2>
+    <p class="lede" data-i18n="goLede">Pour arriver le vendredi vers 15 h et repartir le dimanche vers 15 h. Réservez tôt : les prix montent vite à l'approche de la date.</p>
     <div class="cards">
       <article>
-        <h3 data-i18n="vl1t">L'histoire du village</h3>
-        <p data-i18n="vl1p">Google Arts &amp; Culture raconte en images l'histoire de La Couture-Boussey et de ses familles de facteurs d'instruments.</p>
-        <a href="https://artsandculture.google.com/story/yAUhABta3jHmLg?hl=fr" data-href-en="https://artsandculture.google.com/story/yAUhABta3jHmLg?hl=en" target="_blank" rel="noopener" data-i18n="vl1a">Lire l'article →</a>
+        <h3 data-i18n="go1t">Eurostar puis train</h3>
+        <p data-i18n="go1p">Londres St Pancras → Paris Gare du Nord en 2 h 20 (à partir de £39 l'aller). Puis RER E ou métro jusqu'à Saint-Lazare (20 minutes), et train direct pour Bueil (1 heure, environ 11 à 35 €). Pour arriver vers 15 h, prenez un Eurostar vers 10 h 30.</p>
+        <p class="how" data-i18n="go1h">De la gare de Bueil au village : 6 km, à faire en taxi (voir ci-dessous) ou en covoiturage.</p>
+        <div class="links">
+          <a href="https://www.eurostar.com/uk-en" target="_blank" rel="noopener" data-i18n="go1a">Réserver l'Eurostar →</a>
+          <a href="https://www.sncf-connect.com/" target="_blank" rel="noopener" data-i18n="go1b">Paris Saint-Lazare → Bueil sur SNCF Connect →</a>
+        </div>
       </article>
       <article>
-        <h3 data-i18n="vl2t">Le Musée des instruments à vent</h3>
-        <p data-i18n="vl2p">Fondé en 1888 par les ouvriers facteurs du village et labellisé Musée de France, il conserve instruments, archives, outils et machines. Il ferme une partie de l'hiver : vérifiez ses horaires avant de venir.</p>
-        <a href="https://www.lemiv.fr/" target="_blank" rel="noopener" data-i18n="vl2a">Le site du musée →</a>
+        <h3 data-i18n="go2t">En voiture, à plusieurs</h3>
+        <p data-i18n="go2p">Le Shuttle Folkestone → Calais en 35 minutes, puis 285 km (environ 3 h 15) jusqu'au village. Le billet « Short Stay Saver » coûte à partir de £98 par voiture et par trajet, jusqu'à 9 personnes : à quatre, c'est l'option la moins chère.</p>
+        <p class="how" data-i18n="go2h">Arrivée directe au village, et une voiture sur place pour les sorties.</p>
+        <div class="links">
+          <a href="https://www.leshuttle.com/uk-en/tickets-fares-add-ons/short-stay" target="_blank" rel="noopener" data-i18n="go2a">Le Shuttle, Short Stay →</a>
+          <a href="https://www.autoroutes.sanef.com/en/my-journey/price-of-my-journey" target="_blank" rel="noopener" data-i18n="go2b">Calculer les péages →</a>
+        </div>
       </article>
       <article>
-        <h3 data-i18n="vl3t">Giverny</h3>
-        <p data-i18n="vl3p">À une trentaine de kilomètres, la maison et les jardins de Claude Monet. Ils ouvrent du printemps à l'automne ; le village de Giverny se visite toute l'année.</p>
-        <a href="https://fondation-monet.com/" target="_blank" rel="noopener" data-i18n="vl3a">La Fondation Claude Monet →</a>
+        <h3 data-i18n="go3t">Et l'avion ?</h3>
+        <p data-i18n="go3p">Ryanair ne vole pas de Londres à Paris-Beauvais, et Beauvais est à 2 heures du village. easyJet relie Gatwick à Roissy-CDG, mais il faut ensuite traverser Paris pour prendre le train : l'Eurostar est plus simple, pour un prix proche.</p>
+        <p class="how" data-i18n="go3h">Déconseillé, sauf si vous venez d'ailleurs qu'à Londres.</p>
       </article>
+    </div>
+
+    <div class="taxis">
+      <h3 data-i18n="txT">Taxis près du village</h3>
+      <p data-i18n="txP">Pour aller chercher les voyageurs à la gare de Bueil (6 km, une dizaine de minutes), ou pour les sorties. Réservez à l'avance, surtout le vendredi après-midi et le dimanche : les voitures sont peu nombreuses.</p>
+      <ul>
+        <li><b>La Couture-Boussey Taxi</b><a href="tel:+33620770976">06 20 77 09 76</a></li>
+        <li><b data-i18n="tx2">Taxi de la Vallée, Ézy-sur-Eure</b><a href="tel:+33603913938">06 03 91 39 38</a></li>
+        <li><b>Taxi Anet</b><a href="tel:+33237419848">02 37 41 98 48</a></li>
+      </ul>
+      <p class="note" data-i18n="txNote">Depuis le Royaume-Uni, composez le +33 et retirez le premier 0.</p>
+    </div>
+
+    <div class="budget">
+      <table>
+        <tr><td data-i18n="bu1">Stage (judoka)</td><td>£50</td></tr>
+        <tr><td data-i18n="bu2">Deux nuits en chambre partagée</td><td>£60</td></tr>
+        <tr><td data-i18n="bu3">Deux petits-déjeuners</td><td>£20</td></tr>
+        <tr><td data-i18n="bu4">Voyage aller-retour en covoiturage, à quatre par voiture</td><td>£70 – 90</td></tr>
+        <tr><td data-i18n="bu5">ou Eurostar et train, réservés tôt, taxi partagé compris</td><td>£110 – 200</td></tr>
+        <tr class="sum"><td data-i18n="bu6">Total, hors dîners et déjeuner</td><td>£200 – 330</td></tr>
+      </table>
+      <div class="headline">
+        <span class="eyebrow" data-i18n="buEyebrow">Budget du week-end</span>
+        <b data-i18n="buFig">£200 à £330</b>
+        <p data-i18n="buP">par judoka, voyage compris, hors repas du soir et du dimanche midi. Les prix des transports sont des estimations : vérifiez-les en réservant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sorties">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="soEyebrow">Accompagnants bienvenus</span>
+    <h2 data-i18n="soTitle">Que faire hors du tatami ?</h2>
+    <p class="lede" data-i18n="soLede">Les conjoints, amis et proches qui ne pratiquent pas sont les bienvenus : ils partagent les repas et l'hébergement, sans frais de stage. Pour eux, ou pour ceux qui sautent la séance facultative du samedi après-midi, voici quelques idées à moins d'une demi-heure.</p>
+    <div class="cards">
+      <article>
+        <h3 data-i18n="so1t">Le château d'Anet</h3>
+        <p data-i18n="so1p">Le château Renaissance de Diane de Poitiers et sa chapelle. En février, il ouvre en principe le week-end de 14 h à 17 h ; visite guidée, 12 € environ. Appelez avant de venir : 02 37 41 90 07.</p>
+        <p class="how" data-i18n="so1h">7 km, 10 minutes en voiture ou en taxi.</p>
+        <div class="links"><a href="https://chartres-tourisme.com/en/explore/tours-and-visits/chateau-d-anet-1502993" target="_blank" rel="noopener" data-i18n="so1a">Infos pratiques →</a></div>
+      </article>
+      <article>
+        <h3 data-i18n="so2t">Shopping : Paris-Giverny Designer Outlet</h3>
+        <p data-i18n="so2p">Plus de 80 boutiques de marques à prix réduits, ouvertes le samedi de 10 h à 20 h. Pour les achats, on peut aussi aller à Évreux ou à Dreux.</p>
+        <p class="how" data-i18n="so2h">20 km, 25 minutes en voiture (Douains, près de Vernon).</p>
+        <div class="links"><a href="https://www.mcarthurglen.com/en/outlets/fr/designer-outlet-paris-giverny/" target="_blank" rel="noopener" data-i18n="so2a">Le site de l'outlet →</a></div>
+      </article>
+      <article>
+        <h3 data-i18n="so3t">Les marchés du samedi matin</h3>
+        <p data-i18n="so3p">Produits normands, fromages et cidre : marché d'Ivry-la-Bataille (8 h – 13 h), à deux pas, ou ceux de Dreux et de Vernon, plus grands.</p>
+        <p class="how" data-i18n="so3h">Ivry : 5 km, 7 minutes. Dreux et Vernon : 30 à 35 minutes.</p>
+      </article>
+      <article>
+        <h3 data-i18n="so4t">Giverny</h3>
+        <p data-i18n="so4p">La maison et les jardins de Claude Monet sont fermés en février (ouverture début avril), mais le village se promène toute l'année. Une bonne raison de revenir au printemps.</p>
+        <p class="how" data-i18n="so4h">31 km, 40 minutes en voiture.</p>
+        <div class="links"><a href="https://claudemonetgiverny.fr/en/" target="_blank" rel="noopener" data-i18n="so4a">Maison et jardins de Monet →</a></div>
+      </article>
+      <article>
+        <h3 data-i18n="so5t">Une journée à Paris</h3>
+        <p data-i18n="so5p">Le train direct relie Bueil à Paris Saint-Lazare en une heure environ : musées, grands magasins, et retour pour le dîner.</p>
+        <p class="how" data-i18n="so5h">Gare de Bueil à 6 km du village, train direct pour Paris Saint-Lazare.</p>
+        <div class="links"><a href="https://www.sncf-connect.com/" target="_blank" rel="noopener" data-i18n="so5a">Horaires sur SNCF Connect →</a></div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:1.4rem" data-i18n="soNote">Sans voiture ? Taxi à réserver à l'avance, ou covoiturage entre participants : organisez-vous sur le <a href="https://chat.whatsapp.com/LRNcnHU5wK89C4jb9yf20D" target="_blank" rel="noopener">groupe WhatsApp</a>. Horaires à vérifier avant de partir, ils changent selon la saison.</p>
+  </div>
+</section>
+
+<!-- Qui vient ? La liste vient de participants.json, tenu a jour a la main :
+     seules les personnes qui ont donne leur accord y figurent. -->
+<section id="participants" style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="whoEyebrow">Qui vient ?</span>
+    <h2 data-i18n="whoTitle">Les inscrits et les intéressés</h2>
+    <p class="lede" data-i18n="whoLede">Pour savoir avec qui vous partirez. Une place n'est réservée qu'une fois payée : la liste distingue ceux qui ont réservé et payé de ceux qui y pensent encore.</p>
+    <div class="counts">
+      <div><b id="nPaid">0</b><span data-i18n="cPaid">inscrits et payés</span></div>
+      <div><b id="nBooked">0</b><span data-i18n="cBooked">inscrits, paiement en attente</span></div>
+      <div><b id="nInterested">0</b><span data-i18n="cInterested">intéressés</span></div>
+    </div>
+    <div class="who">
+      <div>
+        <h3 data-i18n="wBooked">Inscrits</h3>
+        <ul id="listBooked"></ul>
+        <p class="empty" id="emptyBooked" data-i18n="wEmptyBooked">Personne pour l'instant : soyez le premier à réserver.</p>
+      </div>
+      <div>
+        <h3 data-i18n="wInterested">Intéressés</h3>
+        <ul id="listInterested"></ul>
+        <p class="empty" id="emptyInterested" data-i18n="wEmptyInterested">Personne pour l'instant.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:.9rem"><span data-i18n="wUpdated">Mise à jour :</span> <span id="whoUpdated"></span></p>
+    <div class="wa" id="waBox" hidden>
+      <p data-i18n="waText">Annonces, covoiturages et questions : rejoignez le groupe WhatsApp du week-end.</p>
+      <a class="btn btn-p" id="waLink" href="#" target="_blank" rel="noopener" data-i18n="waBtn">Rejoindre le groupe WhatsApp</a>
     </div>
   </div>
 </section>
@@ -368,11 +531,25 @@
   <div class="wrap">
     <span class="eyebrow" data-i18n="regEyebrow">Inscription</span>
     <h2 data-i18n="regTitle">Réserver sa place</h2>
-    <p class="lede" data-i18n="regLede">Une inscription par personne. Nous en avons besoin pour organiser les chambres et commander les repas : nous vous confirmerons votre réservation par e-mail.</p>
+    <p class="lede" data-i18n="regLede">Une inscription par personne. Nous en avons besoin pour organiser les chambres et commander les repas : nous vous confirmerons votre réservation par e-mail. <b>Paiement</b> par virement bancaire en livres sterling, depuis n'importe quelle banque britannique, sans frais : les coordonnées et la référence à indiquer sont dans l'e-mail de confirmation. Votre place est réservée à réception du virement.</p>
 
     <form id="judo" novalidate style="margin-top:2.2rem">
       <fieldset>
         <legend data-i18n="fsYou">Vous</legend>
+        <span class="lbl" data-i18n="qStatus">Où en êtes-vous ?</span>
+        <div class="choices" style="margin-bottom:1.15rem">
+          <label class="choice"><input type="radio" name="statut" value="Réservation" checked />
+            <span><b data-i18n="stBook">Je réserve ma place</b><small data-i18n="stBookSub">Nous vous confirmons la réservation par e-mail, avec les coordonnées bancaires</small></span></label>
+          <label class="choice"><input type="radio" name="statut" value="Intéressé(e)" />
+            <span><b data-i18n="stMaybe">Je suis intéressé(e), mais pas encore sûr(e)</b><small data-i18n="stMaybeSub">Sans engagement : vous recevrez les nouvelles du week-end</small></span></label>
+        </div>
+        <span class="lbl" data-i18n="qRole">Vous venez comme</span>
+        <div class="choices" style="margin-bottom:1.15rem">
+          <label class="choice"><input type="radio" name="role" value="Judoka" checked />
+            <span><b data-i18n="roJudoka">Judoka</b><small data-i18n="roJudokaSub">Je participe aux séances</small></span><span class="p">£50</span></label>
+          <label class="choice"><input type="radio" name="role" value="Accompagnant(e)" />
+            <span><b data-i18n="roPlus">Accompagnant(e)</b><small data-i18n="roPlusSub">Je ne pratique pas : pas de frais de stage, mais le petit-déjeuner et la chambre se paient comme pour tout le monde</small></span><span class="p" data-i18n="roPlusPrice">sans frais de stage</span></label>
+        </div>
         <div class="fields2">
           <div class="field">
             <label for="nom" data-i18n="qName">Prénom et nom</label>
@@ -389,17 +566,34 @@
             <input type="tel" id="tel" name="telephone" autocomplete="tel" />
           </div>
           <div class="field">
-            <label for="club" data-i18n="qClub">Club</label>
-            <input type="text" id="club" name="club" />
+            <label for="clubNom" data-i18n="qClub">Club</label>
+            <input type="text" id="clubNom" name="club" />
           </div>
         </div>
-        <div class="field" style="max-width:22rem">
+        <div class="field" id="gradeBox" style="max-width:22rem">
           <label for="grade" data-i18n="qGrade">Grade (ceinture)</label>
           <input type="text" id="grade" name="grade" />
         </div>
+        <label class="choice"><input type="checkbox" name="liste_publique" value="Oui" />
+          <span><b data-i18n="qPublic">Afficher mon prénom et l'initiale de mon nom dans la liste « Qui vient ? »</b><small data-i18n="qPublicSub">Facultatif. Rien d'autre n'est affiché.</small></span></label>
       </fieldset>
 
       <fieldset>
+        <legend data-i18n="fsTravel">Voyage</legend>
+        <div class="field">
+          <label for="transport" data-i18n="qTravel">Comment pensez-vous venir ?</label>
+          <select id="transport" name="transport">
+            <option value="Je ne sais pas encore" data-i18n="trUnknown">Je ne sais pas encore</option>
+            <option value="Eurostar et train" data-i18n="trTrain">Eurostar et train jusqu'à Bueil</option>
+            <option value="Voiture (je peux prendre des passagers)" data-i18n="trCarSeats">En voiture, et je peux prendre des passagers</option>
+            <option value="Voiture (complète)" data-i18n="trCarFull">En voiture, complète</option>
+            <option value="Je cherche un covoiturage" data-i18n="trLift">Je cherche une place en covoiturage</option>
+            <option value="Autre" data-i18n="trOther">Autrement</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset id="satBox">
         <legend data-i18n="fsSat">Samedi après-midi</legend>
         <span class="lbl" data-i18n="qSat">La séance de 14 h à 17 h est facultative. Y participerez-vous ?</span>
         <div class="choices">
@@ -489,6 +683,48 @@
   </div>
 </section>
 
+<section id="club" style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="clubEyebrow">Le club</span>
+    <h2 data-i18n="clubTitle">Un club de judo du village, né en 1979</h2>
+    <p class="lede" data-i18n="clubLede">Le Judo Club de La Couture-Boussey fait partie du JAC-27, Judo Alliance Compétit'Eure, qui réunit les clubs d'Anet, de La Couture-Boussey et d'Ézy-sur-Eure. Son histoire commence en 1979, quand Michel Bréban fonde un club de judo à Bueil. Depuis 2000, le club s'entraîne au Complexe sportif Isabelle Bacon, rue d'Ézy, où l'on pratique le judo et le ju-jitsu, en loisir comme en compétition.</p>
+    <div class="btns">
+      <a class="btn btn-o" href="http://alliance27.judo.gym.free.fr/" target="_blank" rel="noopener" data-i18n="clubLink">Visiter le site du club →</a>
+    </div>
+  </div>
+</section>
+
+<section id="tokei">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="tkEyebrow">Nos invités</span>
+    <h2 data-i18n="tkTitle">Le Tokei, de Londres</h2>
+    <p class="lede" data-i18n="tkLede">Pour ce week-end, le club accueille les judokas du Tokei, venus de Londres. Le Tokei est né en 1975 comme centre d'arts martiaux de quartier, avec des cours de judo et de karaté pour les jeunes du voisinage. Son nom signifie « coq de combat » en japonais, en hommage à l'un de ses premiers sponsors. Après plusieurs déménagements, le club s'est installé près de la gare de London Bridge, où l'on pratique aujourd'hui le judo, le jiu-jitsu brésilien, l'aïkido et le karaté.</p>
+    <div class="btns">
+      <a class="btn btn-o" href="https://www.tokeicentre.org/tokei%20fitness%20centre%20judo%20classes.php?id=3&amp;group=Judo" target="_blank" rel="noopener" data-i18n="tkLink">Le judo au Tokei →</a>
+    </div>
+  </div>
+</section>
+
+<section id="village" style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="vlEyebrow">Le village</span>
+    <h2 data-i18n="vlTitle">La Couture-Boussey, le village des instruments à vent</h2>
+    <p class="lede" data-i18n="vlLede">Depuis le XVIIᵉ siècle, La Couture-Boussey fabrique des flûtes, des hautbois et des clarinettes. Hotteterre, Lot, Godfroy, Buffet : les dynasties de facteurs nées ici ont équipé les orchestres de Paris, de Londres et de New York.</p>
+    <div class="cards">
+      <article>
+        <h3 data-i18n="vl1t">L'histoire du village</h3>
+        <p data-i18n="vl1p">Google Arts &amp; Culture raconte en images l'histoire de La Couture-Boussey et de ses familles de facteurs d'instruments.</p>
+        <a href="https://artsandculture.google.com/story/yAUhABta3jHmLg?hl=fr" data-href-en="https://artsandculture.google.com/story/yAUhABta3jHmLg?hl=en" target="_blank" rel="noopener" data-i18n="vl1a">Lire l'article →</a>
+      </article>
+      <article>
+        <h3 data-i18n="vl2t">Le Musée des instruments à vent</h3>
+        <p data-i18n="vl2p">Fondé en 1888 par les ouvriers facteurs du village et labellisé Musée de France, il conserve instruments, archives, outils et machines. Il ferme une partie de l'hiver : vérifiez ses horaires avant de venir.</p>
+        <a href="https://www.lemiv.fr/" target="_blank" rel="noopener" data-i18n="vl2a">Le site du musée →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -508,6 +744,9 @@ const FORM_ENDPOINT = "https://api.leclosdesclefs.com/";
 const CONTACT_EMAIL = "jb@musichackspace.org";
 const FEE = 50;          /* participation au stage, par personne */
 const BREAKFAST = 10;
+/* Lien d'invitation du groupe WhatsApp : a coller ici une fois le groupe cree.
+   Tant qu'il est vide, l'encart WhatsApp reste masque. */
+const WHATSAPP_URL = "https://chat.whatsapp.com/LRNcnHU5wK89C4jb9yf20D";
 
 /* ---------------------------- i18n ----------------------------
    Le francais vit dans le HTML ; l'anglais ici, par cle data-i18n. */
@@ -517,7 +756,7 @@ const EN = {
   navCta:"Register",
   heroTag:"26 – 28 February 2027 · La Couture-Boussey, Normandy",
   heroTitle:"Judo weekend with the Judo Club de La Couture-Boussey",
-  heroLede:"Three days on the mat with Michel Bréban and Isabelle Bacon: four sessions (one of them optional), meals together, and somewhere to stay in the village for our guests from the Tokei club in London.",
+  heroLede:"Three days on the mat with Michel Bréban and Isabelle Bacon: four sessions (one of them optional), meals together, and somewhere to stay in the village for our guests from the Tokei club in London. Non-training partners and friends are welcome.",
 
   clubEyebrow:"The club",
   clubTitle:"A village judo club, founded in 1979",
@@ -537,9 +776,6 @@ const EN = {
   vl2t:"The Museum of Wind Instruments",
   vl2p:"Founded in 1888 by the village's instrument makers and listed as a Musée de France, it holds instruments, archives, tools and machinery. It closes for part of the winter, so check its opening times before you go.",
   vl2a:"The museum's website →",
-  vl3t:"Giverny",
-  vl3p:"About 30 km away, Claude Monet's house and gardens. They open from spring to autumn; the village of Giverny can be visited all year round.",
-  vl3a:"Fondation Claude Monet →",
   profEyebrow:"The instructors",
   profTitle:"Your instructors for the weekend",
   mbRole:"Club founder · state-qualified instructor",
@@ -580,7 +816,7 @@ const EN = {
 
   regEyebrow:"Registration",
   regTitle:"Book your place",
-  regLede:"One registration per person. We need it to arrange the rooms and order the meals; we'll confirm your booking by email.",
+  regLede:"One registration per person. We need it to arrange the rooms and order the meals; we'll confirm your booking by email. <b>Payment</b> is by bank transfer in pounds sterling, from any UK bank, at no cost: the bank details and the reference to use are in the confirmation email. Your place is secured once the transfer arrives.",
   fsYou:"You",
   qName:"First and last name", qEmail:"Email", qPhone:"Phone", qClub:"Club", qGrade:"Grade (belt)",
   fsRoom:"Room",
@@ -589,6 +825,85 @@ const EN = {
   rNone:"No accommodation needed", rNoneSub:"I'm staying elsewhere",
   qNights:"Nights", nFri:"Friday 26 February", nSat:"Saturday 27 February",
   qShare:"Who would you like to share with? (optional)",
+  qStatus:"Where are you at?",
+  stBook:"I'm booking my place", stBookSub:"We'll confirm your booking by email, with the bank details",
+  stMaybe:"I'm interested, but not sure yet", stMaybeSub:"No commitment: you'll get news about the weekend",
+  qRole:"You're coming as",
+  roJudoka:"Judoka", roJudokaSub:"I'm taking part in the sessions",
+  gEyebrow:"At a glance",
+  gWhen:"When", gWhenB:"26 – 28 February 2027", gWhenS:"Arrive Friday around 3 pm, leave Sunday around 3 pm",
+  gWhere:"Where", gWhereB:"La Couture-Boussey, Normandy", gWhereS:"Complexe sportif Isabelle Bacon. Bueil station 6 km away, 1 hour from Paris Saint-Lazare",
+  gWhat:"What", gWhatB:"4 discovery sessions", gWhatS:"Judo, BJJ, ju-jitsu fight, ju-jitsu duo, self-defence. Saturday afternoon optional",
+  gWho:"With", gWhoB:"Michel Bréban and Isabelle Bacon", gWhoS:"For our guests from the Tokei club in London",
+  gFee:"Weekend fee", gFeeB:"£50 per judoka", gFeeS:"Plus-ones welcome, no weekend fee",
+  gStay:"Stay", gStayB:"£30 a night, shared room", gStayS:"£50 in a single room. Breakfast £10, for everyone",
+  gBudget:"Budget", gBudgetB:"£200 – 330 per judoka", gBudgetS:"Travel included, excluding dinners and Sunday lunch",
+  gBook:"Book", gBookB:"Online form", gBookS:"Confirmed by email, paid by UK bank transfer",
+  jProg:"Programme", jProf:"Instructors", jStay:"Where to stay", jGo:"Getting here", jPlus:"Plus-ones",
+  jWho:"Who's coming", jReg:"Register", jClub:"The club", jTokei:"The Tokei", jVillage:"The village",
+  txT:"Taxis near the village",
+  txP:"To collect travellers from Bueil station (6 km, about ten minutes), or for outings. Book ahead, especially for Friday afternoon and Sunday: there aren't many cars.",
+  tx2:"Taxi de la Vallée, Ézy-sur-Eure",
+  txNote:"From the UK, dial +33 and drop the first 0.",
+  roPlus:"Plus-one", roPlusSub:"I don't train: no weekend fee, but breakfast and the room cost the same as for everyone", roPlusPrice:"no weekend fee",
+  qPublic:"Show my first name and last initial in the “Who's coming?” list", qPublicSub:"Optional. Nothing else is shown.",
+  soEyebrow:"Plus-ones welcome",
+  soTitle:"What to do off the mat",
+  soLede:"Partners, friends and family who don't train are welcome: they share the meals and the stay, with no weekend fee. For them, or for anyone skipping the optional Saturday afternoon session, here are a few ideas, all under half an hour away.",
+  so1t:"Château d'Anet",
+  so1p:"Diane de Poitiers' Renaissance château and its chapel. In February it normally opens at weekends, 2 pm – 5 pm; guided visit, about €12. Call before going: +33 2 37 41 90 07.",
+  so1h:"7 km, 10 minutes by car or taxi.",
+  so1a:"Visitor information →",
+  so2t:"Shopping: Paris-Giverny Designer Outlet",
+  so2p:"More than 80 designer-brand stores at reduced prices, open on Saturday from 10 am to 8 pm. For the high street, Évreux and Dreux are close too.",
+  so2h:"20 km, 25 minutes by car (Douains, near Vernon).",
+  so2a:"The outlet's website →",
+  so3t:"Saturday morning markets",
+  so3p:"Normandy produce, cheese and cider: the market in Ivry-la-Bataille (8 am – 1 pm), just down the road, or the bigger ones in Dreux and Vernon.",
+  so3h:"Ivry: 5 km, 7 minutes. Dreux and Vernon: 30 to 35 minutes.",
+  so4t:"Giverny",
+  so4p:"Claude Monet's house and gardens are closed in February (they open in early April), but the village is lovely to walk around all year. A good reason to come back in spring.",
+  so4h:"31 km, 40 minutes by car.",
+  so4a:"Monet's house and gardens →",
+  so5t:"A day in Paris",
+  so5p:"A direct train runs from Bueil to Paris Saint-Lazare in about an hour: museums, department stores, and back in time for dinner.",
+  so5h:"Bueil station is 6 km from the village, with direct trains to Paris Saint-Lazare.",
+  so5a:"Times on SNCF Connect →",
+  soNote:"No car? Book a taxi in advance, or share a car with other participants: sort it out on the <a href=\"https://chat.whatsapp.com/LRNcnHU5wK89C4jb9yf20D\" target=\"_blank\" rel=\"noopener\">WhatsApp group</a>. Check opening times before you go, as they change with the season.",
+  goEyebrow:"Getting here from London",
+  goTitle:"The easiest and cheapest ways",
+  goLede:"To arrive on Friday around 3 pm and leave on Sunday around 3 pm. Book early: prices rise fast as the date gets closer.",
+  go1t:"Eurostar, then train",
+  go1p:"London St Pancras → Paris Gare du Nord in 2 h 20 (from £39 one way). Then RER E or the metro to Saint-Lazare (20 minutes), and a direct train to Bueil (1 hour, about €11 – 35). To arrive around 3 pm, take a Eurostar at about 10:30 am.",
+  go1h:"From Bueil station to the village: 6 km, by taxi (see below) or car-share.",
+  go1a:"Book Eurostar →",
+  go1b:"Paris Saint-Lazare → Bueil on SNCF Connect →",
+  go2t:"By car, together",
+  go2p:"Le Shuttle Folkestone → Calais in 35 minutes, then 285 km (about 3 h 15) to the village. The Short Stay Saver ticket costs from £98 per car each way, for up to 9 people: with four in a car, it's the cheapest option.",
+  go2h:"Straight to the village, and a car on the spot for outings.",
+  go2a:"Le Shuttle, Short Stay →",
+  go2b:"Work out the tolls →",
+  go3t:"What about flying?",
+  go3p:"Ryanair doesn't fly from London to Paris-Beauvais, and Beauvais is 2 hours from the village. easyJet flies Gatwick to Paris-CDG, but you then have to cross Paris to catch the train: Eurostar is simpler, for a similar price.",
+  go3h:"Not recommended, unless you're coming from somewhere other than London.",
+  bu1:"Weekend fee (judoka)", bu2:"Two nights in a shared room", bu3:"Two breakfasts",
+  bu4:"Return travel by car-share, four per car", bu5:"or Eurostar and train, booked early, shared taxi included",
+  bu6:"Total, excluding dinners and Sunday lunch",
+  buEyebrow:"Weekend budget",
+  buFig:"£200 to £330",
+  buP:"per judoka, travel included, excluding evening meals and Sunday lunch. Travel prices are estimates: check them when you book.",
+  fsTravel:"Travel", qTravel:"How are you planning to travel?",
+  trUnknown:"Not sure yet", trTrain:"Eurostar and train to Bueil", trCarSeats:"By car, and I can take passengers",
+  trCarFull:"By car, full", trLift:"I'm looking for a lift", trOther:"Another way",
+  whoEyebrow:"Who's coming?",
+  whoTitle:"Booked and interested",
+  whoLede:"So you know who you'll be travelling with. A place is only booked once it's paid: the list separates those who have booked and paid from those who are still thinking about it.",
+  cPaid:"booked and paid", cBooked:"booked, payment pending", cInterested:"interested",
+  wBooked:"Booked", wInterested:"Interested",
+  wEmptyBooked:"Nobody yet: be the first to book.", wEmptyInterested:"Nobody yet.",
+  wUpdated:"Last updated:",
+  waText:"Announcements, car-shares and questions: join the weekend's WhatsApp group.",
+  waBtn:"Join the WhatsApp group",
   fsSat:"Saturday afternoon", qSat:"The 2 pm – 5 pm session is optional. Will you take part?",
   satYes:"Yes", satNo:"No", satMaybe:"Not sure yet",
   fsBreakfast:"Breakfast", bSat:"Saturday 27 February", bSun:"Sunday 28 February",
@@ -625,6 +940,19 @@ const FR_EXTRA = Object.assign({}, FR, {
 });
 let STR = FR_EXTRA;
 
+/* Barre de navigation : surligne la section en cours */
+(function(){
+  const links = [...document.querySelectorAll(".jump a")];
+  const map = new Map(links.map(a => [a.getAttribute("href").slice(1), a]));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.remove("on"));
+    const a = map.get(e.target.id);
+    if (a) { a.classList.add("on"); a.parentNode.scrollLeft = a.offsetLeft - 24; }
+  }), {rootMargin:"-120px 0px -60% 0px"});
+  map.forEach((a, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();
+
 function setLang(lang){
   const dict = lang === "en" ? EN : FR;
   NODES.forEach(n => { const v = dict[n.dataset.i18n]; if (v !== undefined) n.innerHTML = v; });
@@ -658,13 +986,14 @@ const totalEl = document.getElementById("total");
 const nightsBox = document.getElementById("nightsBox");
 const shareBox = document.getElementById("shareBox");
 
+const isJudoka = () => (form.querySelector('input[name="role"]:checked') || {}).value !== "Accompagnant(e)";
 const checked = name => [...form.querySelectorAll(`input[name="${name}"]:checked`)];
 
 function estimate(){
   const room = form.querySelector('input[name="hebergement"]:checked');
   const rate = room ? Number(room.dataset.rate) : 0;
   const nights = rate ? checked("nuit").length : 0;
-  return FEE + rate * nights + BREAKFAST * checked("petit_dej").length;
+  return (isJudoka() ? FEE : 0) + rate * nights + BREAKFAST * checked("petit_dej").length;
 }
 
 function refresh(){
@@ -672,6 +1001,8 @@ function refresh(){
   const staying = room && room.value !== "Pas d'hébergement";
   nightsBox.hidden = !staying;
   shareBox.hidden = !(room && room.value === "Chambre partagée");
+  document.getElementById("satBox").hidden = !isJudoka();
+  document.getElementById("gradeBox").hidden = !isJudoka();
   totalEl.textContent = "£" + estimate();
 }
 form.addEventListener("change", refresh);
@@ -680,7 +1011,7 @@ refresh();
 function collect(){
   const fd = new FormData(form);
   const data = { formulaire: "Stage judo" };
-  for (const k of ["nom","email","telephone","club","grade","samedi_apres_midi","hebergement","regime","allergies","message","site_web"]){
+  for (const k of ["statut","role","nom","email","telephone","club","grade","samedi_apres_midi","liste_publique","transport","hebergement","regime","allergies","message","site_web"]){
     const v = (fd.get(k) || "").trim();
     if (v) data[k] = v;
   }
@@ -695,7 +1026,9 @@ function collect(){
     }
   }
   data.petits_dejeuners = checked("petit_dej").map(i => i.value).join(", ") || "Aucun";
-  data.participation = "£" + FEE;
+  if (!isJudoka()){ delete data.grade; delete data.samedi_apres_midi; }
+  if (!data.liste_publique) data.liste_publique = "Non";
+  data.participation = isJudoka() ? "£" + FEE : "Accompagnant(e) : sans frais de stage";
   data.total_estime = "£" + estimate();
   data.langue = document.documentElement.lang;
   return data;
@@ -734,6 +1067,52 @@ form.addEventListener("submit", async (e) => {
     btn.disabled = false;
   }
 });
+
+/* ------------------------- qui vient ? -------------------------
+   participants.json : { updated, people: [{ name, status, role }] }
+   status : paid | booked | interested ; role : judoka | plus-one */
+let PEOPLE = null;
+function renderWho(){
+  if (!PEOPLE) return;
+  const en = document.documentElement.lang === "en";
+  const people = PEOPLE.people || [];
+  const by = st => people.filter(p => p.status === st);
+  const paid = by("paid"), booked = by("booked"), interested = by("interested");
+  document.getElementById("nPaid").textContent = paid.length;
+  document.getElementById("nBooked").textContent = booked.length;
+  document.getElementById("nInterested").textContent = interested.length;
+  const item = (p, cls, note) => {
+    const li = document.createElement("li");
+    if (cls) li.className = cls;
+    li.textContent = p.name;
+    const tags = [];
+    if (note) tags.push(note);
+    if (p.role === "plus-one") tags.push(en ? "plus-one" : "accompagnant(e)");
+    if (tags.length){ const s = document.createElement("small"); s.textContent = tags.join(" · "); li.append(s); }
+    return li;
+  };
+  const lb = document.getElementById("listBooked"), li = document.getElementById("listInterested");
+  lb.replaceChildren(...paid.map(p => item(p, "paid", en ? "paid" : "payé")),
+                     ...booked.map(p => item(p, "", en ? "payment pending" : "paiement en attente")));
+  li.replaceChildren(...interested.map(p => item(p)));
+  document.getElementById("emptyBooked").hidden = paid.length + booked.length > 0;
+  document.getElementById("emptyInterested").hidden = interested.length > 0;
+  if (PEOPLE.updated){
+    const d = new Date(PEOPLE.updated + "T12:00:00");
+    document.getElementById("whoUpdated").textContent =
+      d.toLocaleDateString(en ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  }
+}
+fetch("participants.json", { cache: "no-store" })
+  .then(r => r.ok ? r.json() : null)
+  .then(j => { PEOPLE = j; renderWho(); })
+  .catch(() => {});
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", renderWho));
+
+if (WHATSAPP_URL){
+  document.getElementById("waLink").href = WHATSAPP_URL;
+  document.getElementById("waBox").hidden = false;
+}
 </script>
 </body>
 </html>

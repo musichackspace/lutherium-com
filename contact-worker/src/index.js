@@ -21,6 +21,8 @@ const FIELDS = [
 
 /* Inscription au stage de judo (stage-judo/), reconnue a son champ « formulaire ». */
 const JUDO_FIELDS = [
+  ["statut", "Statut"],
+  ["role", "Vient comme"],
   ["nom", "Nom"],
   ["email", "E-mail"],
   ["telephone", "Téléphone"],
@@ -28,6 +30,8 @@ const JUDO_FIELDS = [
   ["grade", "Grade"],
   ["participation", "Participation au stage"],
   ["samedi_apres_midi", "Séance du samedi après-midi"],
+  ["transport", "Voyage"],
+  ["liste_publique", "Accepte d'apparaître dans « Qui vient ? »"],
   ["hebergement", "Hébergement"],
   ["nuits", "Nuits"],
   ["partage_avec", "Partager avec"],
@@ -101,7 +105,7 @@ export default {
     const lines = fields.filter(([k]) => clean[k]).map(([k, label]) => `${label} : ${clean[k]}`);
     const text = lines.join("\n") + (message ? `\n\nMessage :\n${message}\n` : "\n");
     const subject = judo
-      ? ["Le Clos des Clefs", "Inscription stage judo", clean.hebergement, clean.nom].filter(Boolean).join(" — ")
+      ? ["Stage judo", clean.statut, clean.role, clean.nom].filter(Boolean).join(" — ")
       : ["Le Clos des Clefs", clean.evenement || "Demande", clean.date, clean.nom]
           .filter(Boolean).join(" — ");
 
