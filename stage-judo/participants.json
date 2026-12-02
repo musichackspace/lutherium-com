@@ -1,5 +1,5 @@
 {
-  "_aide": "Liste affichée dans la section « Qui vient ? » de la page. Une ligne par personne, uniquement celles qui ont coché l'accord d'affichage. status : paid (inscrit et payé), booked (inscrit, paiement en attente), interested (intéressé). role : judoka ou plus-one (accompagnant).",
+  "_aide": "La liste « Qui vient ? » se remplit toute seule avec les inscriptions qui ont coché l'accord d'affichage. Ce fichier sert à la corriger, par nom tel qu'affiché (ex. « Jean-Baptiste T. ») : {\"name\": \"Jean-Baptiste T.\", \"status\": \"paid\"} pour marquer un paiement reçu ; {\"name\": \"…\", \"hide\": true} pour retirer quelqu'un ; ou une ligne complète (name, status, role) pour ajouter une personne. status : paid, booked, interested. role : judoka ou plus-one.",
   "updated": "2026-12-02",
   "people": []
 }

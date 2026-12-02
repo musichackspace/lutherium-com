@@ -17,6 +17,12 @@ CONTACT_FROM_NAME = "Le Clos des Clefs"
 CONTACT_FROM_EMAIL = "noreply@mail.musichackspace.org"
 ALLOWED_ORIGINS = "https://leclosdesclefs.com,https://www.leclosdesclefs.com"
 
+# Liste « Qui vient ? » du stage de judo (stage-judo/).
+# Creee avec : npx wrangler kv namespace create JUDO  -> coller l'id ci-dessous.
+[[kv_namespaces]]
+binding = "JUDO"
+id = "A_REMPLACER"
+
 # Secrets (wrangler secret put) :
 #   MAILGUN_SMTP_USER
 #   MAILGUN_SMTP_PASSWORD

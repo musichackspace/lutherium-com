@@ -506,8 +506,9 @@
   </div>
 </section>
 
-<!-- Qui vient ? La liste vient de participants.json, tenu a jour a la main :
-     seules les personnes qui ont donne leur accord y figurent. -->
+<!-- Qui vient ? La liste vient du Worker (api.leclosdesclefs.com/judo/participants) :
+     chaque inscription qui coche l'accord d'affichage y entre toute seule.
+     participants.json sert a corriger a la main : marquer « paid », masquer, ajouter. -->
 <section id="participants" style="background:var(--paper-2)">
   <div class="wrap">
     <span class="eyebrow" data-i18n="whoEyebrow">Qui vient ?</span>
@@ -1074,6 +1075,7 @@ form.addEventListener("submit", async (e) => {
     form.reset();
     refresh();
     show("ok", STR.sendingOk);
+    setTimeout(loadWho, 3000); setTimeout(loadWho, 20000);   /* la liste se met a jour cote Worker */
   } catch (err) {
     show("err", STR.sendingErr + CONTACT_EMAIL);
   } finally {
@@ -1082,9 +1084,17 @@ form.addEventListener("submit", async (e) => {
 });
 
 /* ------------------------- qui vient ? -------------------------
-   participants.json : { updated, people: [{ name, status, role }] }
+   1. le Worker renvoie les inscrits qui ont accepte d'apparaitre (automatique) ;
+   2. participants.json corrige a la main, par nom : status « paid », hide: true, ou ajout.
    status : paid | booked | interested ; role : judoka | plus-one */
 let PEOPLE = null;
+function mergePeople(auto, manual){
+  const byName = new Map();
+  const k = p => String(p.name || "").trim().toLowerCase();
+  for (const p of auto) if (p && p.name) byName.set(k(p), { ...p });
+  for (const p of manual) if (p && p.name) byName.set(k(p), { ...(byName.get(k(p)) || {}), ...p });
+  return [...byName.values()].filter(p => !p.hide);
+}
 function renderWho(){
   if (!PEOPLE) return;
   const en = document.documentElement.lang === "en";
@@ -1116,10 +1126,16 @@ function renderWho(){
       d.toLocaleDateString(en ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
   }
 }
-fetch("participants.json", { cache: "no-store" })
-  .then(r => r.ok ? r.json() : null)
-  .then(j => { PEOPLE = j; renderWho(); })
-  .catch(() => {});
+function loadWho(){
+  const get = url => fetch(url, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get(FORM_ENDPOINT + "judo/participants"), get("participants.json")]).then(([api, file]) => {
+    const auto = (api && api.people) || [], manual = (file && file.people) || [];
+    const dates = [...auto.map(p => p.ts), file && file.updated].filter(Boolean).sort();
+    PEOPLE = { people: mergePeople(auto, manual), updated: dates[dates.length - 1] || "" };
+    renderWho();
+  });
+}
+loadWho();
 document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", renderWho));
 
 if (WHATSAPP_URL){

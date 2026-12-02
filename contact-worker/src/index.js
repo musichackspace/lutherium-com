@@ -45,11 +45,59 @@ const MAX_FIELD = 300;
 const MAX_MESSAGE = 5000;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
+/* « Qui vient ? » : liste publique du stage, dans le KV JUDO.
+   Une cle par personne (empreinte de l'e-mail), les donnees dans les metadonnees :
+   prenom + initiale, statut, role. Rien d'autre n'est garde. */
+const MAX_PEOPLE = 200;
+
+async function personKey(email) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(email.toLowerCase()));
+  return "p:" + [...new Uint8Array(buf)].slice(0, 12).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* « Jean-Baptiste Thiebaut » -> « Jean-Baptiste T. » */
+function shortName(nom) {
+  const parts = nom.replace(/[<>]/g, "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "";
+  const first = parts[0].slice(0, 30);
+  return parts.length > 1 ? `${first} ${parts[parts.length - 1][0].toUpperCase()}.` : first;
+}
+
+async function updateList(env, clean) {
+  if (!env.JUDO) return;
+  const key = await personKey(clean.email);
+  if (clean.liste_publique !== "Oui") {        /* pas (ou plus) d'accord : on retire */
+    await env.JUDO.delete(key);
+    return;
+  }
+  const prev = await env.JUDO.getWithMetadata(key);
+  if (!prev.metadata) {
+    const n = await env.JUDO.list({ prefix: "p:", limit: MAX_PEOPLE });
+    if (n.keys.length >= MAX_PEOPLE) return;
+  }
+  let status = clean.statut === "Intéressé(e)" ? "interested" : "booked";
+  if (prev.metadata && prev.metadata.status === "paid") status = "paid";   /* deja paye : on garde */
+  const metadata = {
+    name: shortName(clean.nom),
+    status,
+    role: clean.role === "Accompagnant(e)" ? "plus-one" : "judoka",
+    ts: new Date().toISOString().slice(0, 10),
+  };
+  await env.JUDO.put(key, "", { metadata });
+}
+
+async function listPeople(env) {
+  if (!env.JUDO) return [];
+  const out = await env.JUDO.list({ prefix: "p:", limit: MAX_PEOPLE });
+  return out.keys.map(k => k.metadata).filter(m => m && m.name)
+    .sort((a, b) => (a.ts || "").localeCompare(b.ts || ""));
+}
+
 function cors(origin, env) {
   const allowed = env.ALLOWED_ORIGINS.split(",").map(s => s.trim());
   return {
     "Access-Control-Allow-Origin": allowed.includes(origin) ? origin : allowed[0],
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Accept",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin",
@@ -72,6 +120,15 @@ export default {
     const headers = cors(origin, env);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
+
+    /* Liste publique du stage de judo : lecture seule, ouverte a tous. */
+    if (request.method === "GET" && new URL(request.url).pathname === "/judo/participants") {
+      const people = await listPeople(env);
+      return json(200, { people }, {
+        "Access-Control-Allow-Origin": "*",
+        "Cache-Control": "public, max-age=30",
+      });
+    }
     if (request.method !== "POST") return json(405, { ok: false, error: "method" }, headers);
 
     /* Seul le site peut poster ici : un navigateur envoie toujours Origin. */
@@ -130,6 +187,12 @@ export default {
     } catch (err) {
       console.error("contact: send failed", err && err.message);
       return json(502, { ok: false, error: "send" }, headers);
+    }
+
+    /* Apres l'envoi : mise a jour de « Qui vient ? » (un echec ici ne bloque pas l'inscription). */
+    if (judo) {
+      try { await updateList(env, clean); }
+      catch (err) { console.error("judo: list update failed", err && err.message); }
     }
 
     return json(200, { ok: true }, headers);
