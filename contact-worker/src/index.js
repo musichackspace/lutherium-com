@@ -21,26 +21,43 @@ const FIELDS = [
 
 /* Inscription au stage de judo (stage-judo/), reconnue a son champ « formulaire ». */
 const JUDO_FIELDS = [
-  ["statut", "Statut"],
-  ["role", "Vient comme"],
-  ["nom", "Nom"],
-  ["email", "E-mail"],
-  ["telephone", "Téléphone"],
+  ["statut", "Status"],
+  ["role", "Coming as"],
+  ["nom", "Name"],
+  ["email", "Email"],
+  ["telephone", "Phone"],
   ["club", "Club"],
   ["grade", "Grade"],
-  ["participation", "Participation au stage"],
-  ["samedi_apres_midi", "Séance du samedi après-midi"],
-  ["transport", "Voyage"],
-  ["liste_publique", "Accepte d'apparaître dans « Qui vient ? »"],
-  ["hebergement", "Hébergement"],
-  ["nuits", "Nuits"],
-  ["partage_avec", "Partager avec"],
-  ["petits_dejeuners", "Petits-déjeuners"],
-  ["regime", "Régime alimentaire"],
-  ["allergies", "Allergies / précisions"],
-  ["total_estime", "Total estimé (stage + hébergement + petits-déjeuners)"],
-  ["langue", "Langue du site"],
+  ["participation", "Weekend fee"],
+  ["samedi_apres_midi", "Saturday afternoon session"],
+  ["transport", "Travel"],
+  ["liste_publique", "Happy to appear in \"Who's coming\""],
+  ["hebergement", "Room"],
+  ["nuits", "Nights"],
+  ["partage_avec", "Share with"],
+  ["petits_dejeuners", "Breakfasts"],
+  ["regime", "Diet"],
+  ["allergies", "Allergies / details"],
+  ["total_estime", "Estimated total (fee + room + breakfasts)"],
+  ["langue", "Site language"],
 ];
+
+/* Le formulaire envoie ses valeurs en francais (elles ne changent pas avec la langue) :
+   on les traduit pour l'e-mail, qui est en anglais. Une valeur inconnue passe telle quelle. */
+const JUDO_EN = {
+  "Réservation": "Booking", "Intéressé(e)": "Interested",
+  "Judoka": "Judoka", "Accompagnant(e)": "Plus-one",
+  "Accompagnant(e) : sans frais de stage": "Plus-one: no weekend fee",
+  "Oui": "Yes", "Non": "No", "Je ne sais pas encore": "Not sure yet",
+  "Eurostar et train": "Eurostar and train", "Voiture (je peux prendre des passagers)": "Car (can take passengers)",
+  "Voiture (complète)": "Car (full)", "Je cherche un covoiturage": "Looking for a car-share", "Autre": "Other",
+  "Chambre partagée": "Shared room", "Chambre individuelle": "Single room", "Pas d'hébergement": "No room",
+  "Vendredi 26": "Friday 26", "Samedi 27": "Saturday 27", "Dimanche 28": "Sunday 28",
+  "Aucune": "None", "Aucun": "None",
+  "Végétarien": "Vegetarian", "Végan": "Vegan", "Pescétarien": "Pescatarian", "Sans porc": "No pork",
+  "Halal": "Halal", "Casher": "Kosher", "Autre (voir précisions)": "Other (see details)",
+};
+const toEn = v => v.split(", ").map(x => JUDO_EN[x] || x).join(", ");
 const MAX_FIELD = 300;
 const MAX_MESSAGE = 5000;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
@@ -159,10 +176,12 @@ export default {
       return json(422, { ok: false, error: "missing" }, headers);
     }
 
-    const lines = fields.filter(([k]) => clean[k]).map(([k, label]) => `${label} : ${clean[k]}`);
-    const text = lines.join("\n") + (message ? `\n\nMessage :\n${message}\n` : "\n");
+    const lines = judo
+      ? fields.filter(([k]) => clean[k]).map(([k, label]) => `${label}: ${toEn(clean[k])}`)
+      : fields.filter(([k]) => clean[k]).map(([k, label]) => `${label} : ${clean[k]}`);
+    const text = lines.join("\n") + (message ? `\n\nMessage${judo ? "" : " "}:\n${message}\n` : "\n");
     const subject = judo
-      ? ["Stage judo", clean.statut, clean.role, clean.nom].filter(Boolean).join(" — ")
+      ? ["Judo weekend", clean.statut && toEn(clean.statut), clean.role && toEn(clean.role), clean.nom].filter(Boolean).join(" — ")
       : ["Le Clos des Clefs", clean.evenement || "Demande", clean.date, clean.nom]
           .filter(Boolean).join(" — ");
 

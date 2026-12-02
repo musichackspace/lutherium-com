@@ -21,7 +21,7 @@ ALLOWED_ORIGINS = "https://leclosdesclefs.com,https://www.leclosdesclefs.com"
 # Creee avec : npx wrangler kv namespace create JUDO  -> coller l'id ci-dessous.
 [[kv_namespaces]]
 binding = "JUDO"
-id = "A_REMPLACER"
+id = "5d3184c26b0540bbb5053f58d41cfacb"
 
 # Secrets (wrangler secret put) :
 #   MAILGUN_SMTP_USER
