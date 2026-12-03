@@ -137,6 +137,7 @@
   /* le village : trois cartes avec lien */
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(1rem,2.4vw,1.6rem);margin-top:2.4rem}
   @media(max-width:900px){.cards{grid-template-columns:1fr}}
+  @media(min-width:901px){#soirees .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .cards article{background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.5rem 1.4rem;
     display:flex;flex-direction:column}
   .cards h3{margin-bottom:.4rem}
@@ -288,7 +289,7 @@
   </div>
 </section>
 
-<nav class="jump" aria-label="Sections de la page"><div class="wrap"><a href="#programme" data-i18n="jProg">Programme</a><a href="#enseignants" data-i18n="jProf">Enseignants</a><a href="#hebergement" data-i18n="jStay">Hébergement</a><a href="#venir" data-i18n="jGo">Venir</a><a href="#sorties" data-i18n="jPlus">Accompagnants</a><a href="#participants" data-i18n="jWho">Qui vient ?</a><a href="#inscription" data-i18n="jReg">Inscription</a><a href="#club" data-i18n="jClub">Le club</a><a href="#tokei" data-i18n="jTokei">Le Tokei</a><a href="#village" data-i18n="jVillage">Le village</a></div></nav>
+<nav class="jump" aria-label="Sections de la page"><div class="wrap"><a href="#programme" data-i18n="jProg">Programme</a><a href="#enseignants" data-i18n="jProf">Enseignants</a><a href="#hebergement" data-i18n="jStay">Hébergement</a><a href="#venir" data-i18n="jGo">Venir</a><a href="#sorties" data-i18n="jPlus">Accompagnants</a><a href="#soirees" data-i18n="jNight">Le soir</a><a href="#participants" data-i18n="jWho">Qui vient ?</a><a href="#inscription" data-i18n="jReg">Inscription</a><a href="#club" data-i18n="jClub">Le club</a><a href="#tokei" data-i18n="jTokei">Le Tokei</a><a href="#village" data-i18n="jVillage">Le village</a></div></nav>
 
 <section class="summary" aria-labelledby="glanceT">
   <div class="wrap">
@@ -506,10 +507,56 @@
   </div>
 </section>
 
+<section id="soirees" style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="niEyebrow">Le soir</span>
+    <h2 data-i18n="niTitle">Où boire un verre, où dîner</h2>
+    <p class="lede" data-i18n="niLede">Les dîners du vendredi et du samedi sont prévus ensemble. Pour un verre après, ou un repas le midi pour les accompagnants, voici quatre adresses à quelques minutes du village.</p>
+    <div class="cards">
+      <article>
+        <h3>Le Black Bird</h3>
+        <p data-i18n="ni1p">Pub et bar à cocktails, avec de quoi manger. Ouvert tard : l'adresse pour finir la soirée du samedi.</p>
+        <p class="how" data-i18n="ni1h">Ézy-sur-Eure, 15 rue Maurice Elet · 4,9 km, 6 min en voiture · 02 37 64 64 64</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=Le+Black+Bird+15+rue+Maurice+Elet+Ezy-sur-Eure" target="_blank" rel="noopener" data-i18n="niMap">Voir sur la carte →</a>
+          <a href="https://www.abcsalles.com/lieu/black-bird" target="_blank" rel="noopener" data-i18n="niMore">En savoir plus →</a>
+        </div>
+      </article>
+      <article>
+        <h3>Braise</h3>
+        <p data-i18n="ni2p">Restaurant au bord de l'Eure, à Ivry-la-Bataille, apprécié pour son rapport qualité-prix.</p>
+        <p class="how" data-i18n="ni2h">Ivry-la-Bataille · 4,8 km, 6 min en voiture</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=Braise+restaurant+Ivry-la-Bataille" target="_blank" rel="noopener" data-i18n="niMap">Voir sur la carte →</a>
+          <a href="https://www.tripadvisor.com/Restaurant_Review-g3467341-d34697843-Reviews-Braise-Ivry_la_Bataille_Eure_Haute_Normandie_Normandy.html" target="_blank" rel="noopener" data-i18n="niReviews">Avis →</a>
+        </div>
+      </article>
+      <article>
+        <h3>La Cour du Roi</h3>
+        <p data-i18n="ni3p">Bar à vins dans le bourg d'Ivry-la-Bataille, pour un verre avant ou après le dîner.</p>
+        <p class="how" data-i18n="ni3h">Ivry-la-Bataille · 4,8 km, 6 min en voiture</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=La+Cour+du+Roi+bar+a+vins+Ivry-la-Bataille" target="_blank" rel="noopener" data-i18n="niMap">Voir sur la carte →</a>
+          <a href="https://au.trip.com/restaurant/ivry-la-bataille-1998185-detail/la-cour-du-roi-bar-vins-136649826.html" target="_blank" rel="noopener" data-i18n="niReviews">Avis →</a>
+        </div>
+      </article>
+      <article>
+        <h3>Café du Château</h3>
+        <p data-i18n="ni4p">Bar-café face au château d'Anet : une pause toute trouvée avant ou après la visite du samedi.</p>
+        <p class="how" data-i18n="ni4h">Anet, 9 rue Diane de Poitiers · 7,2 km, 9 min en voiture</p>
+        <div class="links">
+          <a href="https://www.google.com/maps/search/?api=1&query=Cafe+du+Chateau+9+rue+Diane+de+Poitiers+Anet" target="_blank" rel="noopener" data-i18n="niMap">Voir sur la carte →</a>
+        </div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:1.4rem" data-i18n="niNote">Aucune n'est accessible à pied : prévoyez un conducteur qui ne boit pas, ou un taxi (voir « Venir »), et organisez-vous sur le groupe WhatsApp. Pour un groupe, réservez, et vérifiez les horaires de février avant de partir.</p>
+  </div>
+</section>
+
 <!-- Qui vient ? La liste vient du Worker (api.leclosdesclefs.com/judo/participants) :
      chaque inscription qui coche l'accord d'affichage y entre toute seule.
      participants.json sert a corriger a la main : marquer « paid », masquer, ajouter. -->
-<section id="participants" style="background:var(--paper-2)">
+<section id="participants">
   <div class="wrap">
     <span class="eyebrow" data-i18n="whoEyebrow">Qui vient ?</span>
     <h2 data-i18n="whoTitle">Les inscrits et les intéressés</h2>
@@ -541,7 +588,7 @@
 
 <!-- Les valeurs envoyees sont en francais et ne changent pas avec la langue
      affichee : chaque inscription arrive lisible, comme sur la page d'accueil. -->
-<section id="inscription">
+<section id="inscription" style="background:var(--paper-2)">
   <div class="wrap">
     <span class="eyebrow" data-i18n="regEyebrow">Inscription</span>
     <h2 data-i18n="regTitle">Réserver sa place</h2>
@@ -697,7 +744,7 @@
   </div>
 </section>
 
-<section id="club" style="background:var(--paper-2)">
+<section id="club">
   <div class="wrap">
     <span class="eyebrow" data-i18n="clubEyebrow">Le club</span>
     <h2 data-i18n="clubTitle">Un club de judo du village, né en 1979</h2>
@@ -708,7 +755,7 @@
   </div>
 </section>
 
-<section id="tokei">
+<section id="tokei" style="background:var(--paper-2)">
   <div class="wrap">
     <span class="eyebrow" data-i18n="tkEyebrow">Nos invités</span>
     <h2 data-i18n="tkTitle">Le Tokei, de Londres</h2>
@@ -719,7 +766,7 @@
   </div>
 </section>
 
-<section id="village" style="background:var(--paper-2)">
+<section id="village">
   <div class="wrap">
     <span class="eyebrow" data-i18n="vlEyebrow">Le village</span>
     <h2 data-i18n="vlTitle">La Couture-Boussey, le village des instruments à vent</h2>
@@ -855,6 +902,19 @@ const EN = {
   gBook:"Book", gBookB:"Online form", gBookS:"Confirmed by email, paid by UK bank transfer",
   jProg:"Programme", jProf:"Instructors", jStay:"Where to stay", jGo:"Getting here", jPlus:"Plus-ones",
   jWho:"Who's coming", jReg:"Register", jClub:"The club", jTokei:"The Tokei", jVillage:"The village",
+  jNight:"Evenings",
+  niEyebrow:"Evenings", niTitle:"Where to have a drink or a meal",
+  niLede:"Friday and Saturday dinners are planned together. For a drink afterwards, or lunch for plus-ones, here are four places a few minutes from the village.",
+  ni1p:"Pub and cocktail bar, with food. Open late: the place to end Saturday night.",
+  ni1h:"Ézy-sur-Eure, 15 rue Maurice Elet · 4.9 km, 6 min by car · +33 2 37 64 64 64",
+  ni2p:"Riverside restaurant on the Eure in Ivry-la-Bataille, liked for its good value.",
+  ni2h:"Ivry-la-Bataille · 4.8 km, 6 min by car",
+  ni3p:"Wine bar in the centre of Ivry-la-Bataille, for a glass before or after dinner.",
+  ni3h:"Ivry-la-Bataille · 4.8 km, 6 min by car",
+  ni4p:"Bar-café opposite the Château d'Anet: an easy stop before or after Saturday's visit.",
+  ni4h:"Anet, 9 rue Diane de Poitiers · 7.2 km, 9 min by car",
+  niMap:"See on the map →", niMore:"More info →", niReviews:"Reviews →",
+  niNote:"None is within walking distance: have a driver who isn't drinking, or a taxi (see \"Getting here\"), and sort it out on the WhatsApp group. For a group, book ahead, and check February opening times before you go.",
   txT:"Taxis near the village",
   txP:"To collect travellers from Bueil station (6 km, about ten minutes), or for outings. Book ahead, especially for Friday afternoon and Sunday: there aren't many cars.",
   tx2:"Taxi de la Vallée, Ézy-sur-Eure",
