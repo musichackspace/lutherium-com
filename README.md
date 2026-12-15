@@ -41,7 +41,8 @@ defaulting to French.
 The form POSTs JSON to `https://api.leclosdesclefs.com/` (`FORM_ENDPOINT` in `index.html`).
 That is a Cloudflare Worker in `contact-worker/` which sends the enquiry by **Mailgun SMTP
 (EU, sending domain `mail.musichackspace.org`)** — the same credentials as the
-`certified-courses` and `chordline-ventures` Heroku apps — to `jb@musichackspace.org`, with
+`certified-courses` and `chordline-ventures` Heroku apps — to `gilles@leclosdesclefs.com` (judo sign-ups from `stage-judo/` go to
+`jb@leclosdesclefs.com`), with
 Reply-To set to the visitor, so replying to the email answers them.
 
 The Worker accepts only the site's origins, validates name and email, caps field lengths

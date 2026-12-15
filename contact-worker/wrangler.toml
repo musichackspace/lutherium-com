@@ -12,7 +12,8 @@ routes = [{ pattern = "api.leclosdesclefs.com", custom_domain = true }]
 [vars]
 MAILGUN_SMTP_HOST = "smtp.eu.mailgun.org"
 MAILGUN_SMTP_PORT = "587"
-CONTACT_TO_EMAIL = "jb@musichackspace.org"
+CONTACT_TO_EMAIL = "gilles@leclosdesclefs.com"
+JUDO_TO_EMAIL = "jb@leclosdesclefs.com"
 CONTACT_FROM_NAME = "Le Clos des Clefs"
 CONTACT_FROM_EMAIL = "noreply@mail.musichackspace.org"
 ALLOWED_ORIGINS = "https://leclosdesclefs.com,https://www.leclosdesclefs.com"

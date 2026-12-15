@@ -197,7 +197,7 @@ export default {
         },
         {
           from: { name: env.CONTACT_FROM_NAME, email: env.CONTACT_FROM_EMAIL },
-          to: env.CONTACT_TO_EMAIL,
+          to: (judo && env.JUDO_TO_EMAIL) || env.CONTACT_TO_EMAIL,
           reply: { name: clean.nom, email: clean.email },
           subject,
           text,
