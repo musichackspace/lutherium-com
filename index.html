@@ -32,7 +32,10 @@
 <meta name="ICBM" content="48.8978, 1.4058" />
 <link rel="preload" as="image" href="images/maison-parc-1800.webp" imagesrcset="images/maison-parc-900.webp 900w, images/maison-parc-1800.webp 1800w" imagesizes="100vw" fetchpriority="high" />
 <link rel="preconnect" href="https://www.googletagmanager.com" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a8471' stroke-width='2' stroke-linecap='round'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <style>
   :root{
     --ink:#2b2722; --ink-soft:#5c5348; --line:#e2dcd2;
@@ -146,6 +149,11 @@
   .space{background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden;
     display:flex;flex-direction:column}
   .space img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+  .space{position:relative}
+  .space .proj{position:absolute;top:.75rem;left:.75rem;font-family:ui-sans-serif,system-ui,sans-serif;
+    font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+    background:rgba(20,18,15,.55);border:1px solid rgba(255,255,255,.3);padding:.3rem .7rem;
+    border-radius:99px;backdrop-filter:blur(4px)}
   .space .body{padding:1.25rem 1.3rem 1.4rem}
   .space h3{margin-bottom:.3rem}
   .space p{font-size:.93rem;color:var(--ink-soft);margin:0}
@@ -575,9 +583,10 @@
     <div class="grid g2" style="margin-top:2.6rem">
       <article class="space">
         <picture>
-          <source type="image/webp" sizes="(max-width:640px) 92vw, 46vw" srcset="images/grande-salle-diner-900.webp 900w, images/grande-salle-diner-1800.webp 1800w" />
-          <img src="images/grande-salle-diner.jpg" width="1800" height="1201" decoding="async" loading="lazy" alt="La grande salle dressée pour un dîner de mariage, tables rondes et nappes blanches sous les poutres" />
+          <source type="image/webp" sizes="(max-width:640px) 92vw, 46vw" srcset="images/grande-salle-projection-900.webp 900w, images/grande-salle-projection-1440.webp 1448w" />
+          <img src="images/grande-salle-projection.jpg" width="1448" height="1086" decoding="async" loading="lazy" alt="Projection de la grande salle à l'ouverture : poutres éclairées, tables rondes dressées et grandes baies vitrées sur le jardin" />
         </picture>
+        <span class="proj" data-i18n="projBadge">Projection — ouverture 2027</span>
         <div class="body">
           <h3 data-i18n="sp1t">La grande salle</h3>
           <p data-i18n="sp1p">Le cœur des réceptions : dîners, bals, concerts. Poutres apparentes, galerie en mezzanine, lumière naturelle.</p>
@@ -585,9 +594,10 @@
       </article>
       <article class="space">
         <picture>
-          <source type="image/webp" sizes="(max-width:640px) 92vw, 46vw" srcset="images/table-dressee-900.webp 900w, images/table-dressee-1800.webp 1800w" />
-          <img src="images/table-dressee.jpg" width="1800" height="1201" decoding="async" loading="lazy" alt="Table ronde dressée pour un dîner, nappe blanche et chaises transparentes" />
+          <source type="image/webp" sizes="(max-width:640px) 92vw, 46vw" srcset="images/salles-projection-900.webp 900w, images/salles-projection-1440.webp 1448w" />
+          <img src="images/salles-projection.jpg" width="1448" height="1086" decoding="async" loading="lazy" alt="Projection des deux salles de réception à l'ouverture : tables rondes et grandes tablées, comptoir en bois, murs vert sauge et baies ouvertes sur le parc" />
         </picture>
+        <span class="proj" data-i18n="projBadge">Projection — ouverture 2027</span>
         <div class="body">
           <h3 data-i18n="sp2t">Deux salles — 500 m² au total</h3>
           <p data-i18n="sp2p">Des volumes qui se transforment : séminaire le matin, grande tablée le soir.</p>
@@ -614,6 +624,7 @@
         </div>
       </article>
     </div>
+    <p class="fine" data-i18n="placeFine">Les salles de réception sont en cours de rénovation. Leurs visuels sont des projections : ils montrent les salles telles qu'elles seront à l'ouverture, en mars 2027, et le résultat final pourra en différer.</p>
 
     <div class="grid g4" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
       <div class="stat"><b>300+</b><span data-i18n="stat1">ans dans la même famille de facteurs de flûtes</span></div>
@@ -797,7 +808,7 @@
     </div>
     <div style="max-width:26rem">
       <p style="margin:0" data-i18n="footNote">Anciennement La Ferme des Luthiers. Propriété de la même famille depuis plus de 300 ans ; visites sur rendez-vous.</p>
-      <p style="margin:.6rem 0 0" data-i18n="footReno">Le domaine est en rénovation et ouvre en mars 2027. Les visuels des chambres sont des images de synthèse.</p>
+      <p style="margin:.6rem 0 0" data-i18n="footReno">Le domaine est en rénovation et ouvre en mars 2027. Les visuels des chambres et des salles de réception sont des images de synthèse.</p>
       <p style="margin:.6rem 0 0;font-size:.8em" data-i18n="footPhoto">Photos du domaine : <a href="https://guillaumelamarquephoto.fr/" target="_blank" rel="noopener">Guillaume Lamarque</a>, sauf la salle de séminaire et la vue aérienne.</p>
     </div>
   </div>
@@ -881,6 +892,8 @@ const EN = {
   sp3t:"The barns and courtyard",
   sp3p:"Long ivy-covered barns around a gravel courtyard — once the workshops of the flute makers.",
   sp4t:"The park",
+  projBadge:"Projection — opening 2027",
+  placeFine:"The reception rooms are being renovated. Their images are projections: they show the rooms as they will look at opening, in March 2027, and the finished result may differ.",
   sp4p:"Lawns and tall trees facing the house: ceremonies, drinks receptions, group photos, lunch outdoors.",
   stat1:"years in the same family of flute makers",
   stat2:"of park and buildings",
@@ -956,7 +969,7 @@ const EN = {
   footWhat:"Reception venue · weddings and seminars",
   footAddr:"La Couture-Boussey (27750), Eure, Normandy",
   footNote:"Formerly La Ferme des Luthiers. Owned by the same family for more than 300 years; visits by appointment.",
-  footReno:"The estate is being renovated and opens in March 2027. The bedroom images are computer-generated renders.",
+  footReno:"The estate is being renovated and opens in March 2027. The images of the bedrooms and reception rooms are computer-generated renders.",
   footPhoto:"Photos of the estate: <a href=\"https://guillaumelamarquephoto.fr/\" target=\"_blank\" rel=\"noopener\">Guillaume Lamarque</a>, except the seminar room and the aerial view.",
   stickyCta:"Check a date",
 
@@ -1002,7 +1015,10 @@ function setLang(lang){
   const ogl = document.querySelector('meta[property="og:locale"]');
   if (ogl) ogl.content = lang === "en" ? "en_GB" : "fr_FR";
   const can = document.querySelector('link[rel="canonical"]');
-  if (can) can.href = lang === "en" ? "https://leclosdesclefs.com/?lang=en" : "https://leclosdesclefs.com/";
+  /* L'URL canonique suit l'adresse, pas la langue affichee : la racine reste
+     la page francaise meme si un visiteur anglophone la voit en anglais. */
+  const urlEn = new URLSearchParams(location.search).get("lang") === "en";
+  if (can) can.href = urlEn ? "https://leclosdesclefs.com/?lang=en" : "https://leclosdesclefs.com/";
   const em = document.getElementById("email");
   if (em) em.placeholder = STR.placeholderEmail;
   const dt = document.getElementById("date");
@@ -1020,8 +1036,12 @@ document.querySelectorAll(".lang button").forEach(b =>
   const q = new URLSearchParams(location.search).get("lang");
   let saved = null;
   try { saved = localStorage.getItem("closdesclefs-lang"); } catch (e) {}
-  const nav = (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en";
-  setLang(q === "en" || q === "fr" ? q : (saved || nav));
+  /* Les robots (Googlebot rend la page avec un navigateur en anglais) doivent
+     voir l'adresse sans parametre en francais : sinon Google indexe la page
+     d'accueil en anglais. La version anglaise a sa propre adresse, ?lang=en. */
+  const bot = navigator.webdriver || /bot|crawl|spider|slurp|inspection|lighthouse|preview/i.test(navigator.userAgent);
+  const nav = bot ? "fr" : (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en";
+  setLang(q === "en" || q === "fr" ? q : bot ? "fr" : (saved || nav));
 })();
 
 /* ---------------------- consentement analytics ---------------------- */

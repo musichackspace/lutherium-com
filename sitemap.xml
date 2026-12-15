@@ -4,7 +4,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://leclosdesclefs.com/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="fr" href="https://leclosdesclefs.com/"/>
@@ -19,16 +19,16 @@
       <image:title>Cérémonie de mariage dans le jardin du Clos des Clefs</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://leclosdesclefs.com/images/grande-salle-diner.jpg</image:loc>
-      <image:title>La grande salle dressée pour un dîner de mariage</image:title>
+      <image:loc>https://leclosdesclefs.com/images/grande-salle-projection.jpg</image:loc>
+      <image:title>Projection de la grande salle à l'ouverture</image:title>
     </image:image>
     <image:image>
       <image:loc>https://leclosdesclefs.com/images/salle-seminaire.jpg</image:loc>
       <image:title>Une des deux salles, aménagée pour une réunion</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://leclosdesclefs.com/images/table-dressee.jpg</image:loc>
-      <image:title>Table ronde dressée pour un dîner</image:title>
+      <image:loc>https://leclosdesclefs.com/images/salles-projection.jpg</image:loc>
+      <image:title>Projection des salles de réception à l'ouverture</image:title>
     </image:image>
     <image:image>
       <image:loc>https://leclosdesclefs.com/images/grange-cour.jpg</image:loc>
