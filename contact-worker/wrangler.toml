@@ -27,3 +27,5 @@ id = "5d3184c26b0540bbb5053f58d41cfacb"
 # Secrets (wrangler secret put) :
 #   MAILGUN_SMTP_USER
 #   MAILGUN_SMTP_PASSWORD
+#   SHEET_URL      (URL de l'application web Apps Script, voir google-sheet.gs)
+#   SHEET_SECRET   (le meme secret que dans google-sheet.gs)

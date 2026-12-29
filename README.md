@@ -45,6 +45,10 @@ That is a Cloudflare Worker in `contact-worker/` which sends the enquiry by **Ma
 `jb@leclosdesclefs.com`), with
 Reply-To set to the visitor, so replying to the email answers them.
 
+Judo sign-ups are also copied, with every field, to a Google Sheet (tab « Inscriptions »)
+through a small Apps Script web app — code and setup steps in `contact-worker/google-sheet.gs`.
+The Worker needs two secrets for this, `SHEET_URL` and `SHEET_SECRET`; without them it skips the step.
+
 The Worker accepts only the site's origins, validates name and email, caps field lengths
 and drops submissions that fill the hidden `site_web` honeypot. If sending fails, the
 visitor sees the email address to write to directly.

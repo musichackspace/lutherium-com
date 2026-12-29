@@ -103,6 +103,28 @@ async function updateList(env, clean) {
   await env.JUDO.put(key, "", { metadata });
 }
 
+/* Copie de chaque inscription au stage dans une feuille Google (script Apps Script
+   publie en application web, voir google-sheet.gs). Tout, y compris les personnes
+   qui ne veulent pas figurer sur la liste publique. Un echec ici ne bloque rien :
+   l'e-mail est deja parti. */
+async function appendToSheet(env, clean, message) {
+  if (!env.SHEET_URL || !env.SHEET_SECRET) return;
+  const headers = ["Received", ...JUDO_FIELDS.map(([, label]) => label), "Message"];
+  const row = [
+    new Date().toISOString().replace("T", " ").slice(0, 16) + " UTC",
+    ...JUDO_FIELDS.map(([k]) => (clean[k] ? toEn(clean[k]) : "")),
+    message || "",
+  ];
+  const res = await fetch(env.SHEET_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ secret: env.SHEET_SECRET, headers, row }),
+    redirect: "follow",
+  });
+  const out = await res.text();
+  if (!res.ok || !out.includes('"ok":true')) throw new Error(`sheet ${res.status}: ${out.slice(0, 200)}`);
+}
+
 async function listPeople(env) {
   if (!env.JUDO) return [];
   const out = await env.JUDO.list({ prefix: "p:", limit: MAX_PEOPLE });
@@ -132,7 +154,7 @@ function json(status, body, headers) {
 const oneLine = s => String(s).replace(/[\r\n]+/g, " ").trim();
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = request.headers.get("Origin") || "";
     const headers = cors(origin, env);
 
@@ -212,6 +234,8 @@ export default {
     if (judo) {
       try { await updateList(env, clean); }
       catch (err) { console.error("judo: list update failed", err && err.message); }
+      ctx.waitUntil(appendToSheet(env, clean, message)
+        .catch(err => console.error("judo: sheet append failed", err && err.message)));
     }
 
     return json(200, { ok: true }, headers);
