@@ -58,6 +58,23 @@ const JUDO_EN = {
   "Halal": "Halal", "Casher": "Kosher", "Autre (voir précisions)": "Other (see details)",
 };
 const toEn = v => v.split(", ").map(x => JUDO_EN[x] || x).join(", ");
+/* Total recalcule ici a partir des reponses (memes tarifs que stage-judo/index.html),
+   avec le detail : la chambre se paie par nuit. Ex. « £120 (£50 + 2 × £30 + 1 × £10) ». */
+const JUDO_FEE = 50, BREAKFAST = 10;
+const ROOM_RATE = { "Chambre partagée": 30, "Chambre individuelle": 50 };
+function judoTotal(c) {
+  const list = v => (v || "").split(", ").filter(x => x && x !== "Aucune" && x !== "Aucun");
+  const fee = c.role === "Accompagnant(e)" ? 0 : JUDO_FEE;
+  const rate = ROOM_RATE[c.hebergement] || 0;
+  const nights = rate ? list(c.nuits).length : 0;
+  const bfs = list(c.petits_dejeuners).length;
+  const parts = [];
+  if (fee) parts.push(`£${fee}`);
+  if (nights) parts.push(`${nights} × £${rate}`);
+  if (bfs) parts.push(`${bfs} × £${BREAKFAST}`);
+  const total = fee + nights * rate + bfs * BREAKFAST;
+  return parts.length > 1 ? `£${total} (${parts.join(" + ")})` : `£${total}`;
+}
 const MAX_FIELD = 300;
 const MAX_MESSAGE = 5000;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
@@ -238,6 +255,7 @@ export default {
       if (data[k] != null) clean[k] = oneLine(data[k]).slice(0, MAX_FIELD);
     }
     const message = String(data.message || "").trim().slice(0, MAX_MESSAGE);
+    if (judo) clean.total_estime = judoTotal(clean);
 
     if (!clean.nom || !clean.email || !EMAIL_RE.test(clean.email)) {
       return json(422, { ok: false, error: "missing" }, headers);
