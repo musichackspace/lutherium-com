@@ -560,7 +560,7 @@
         <div class="links"><a href="https://www.sncf-connect.com/" target="_blank" rel="noopener" data-i18n="so5a">Horaires sur SNCF Connect →</a></div>
       </article>
     </div>
-    <p class="note" style="margin-top:1.4rem" data-i18n="soNote">Sans voiture ? Taxi à réserver à l'avance, ou covoiturage entre participants : organisez-vous sur le <a href="https://chat.whatsapp.com/LRNcnHU5wK89C4jb9yf20D" target="_blank" rel="noopener">groupe WhatsApp</a>. Horaires à vérifier avant de partir, ils changent selon la saison.</p>
+    <p class="note" style="margin-top:1.4rem" data-i18n="soNote">Sans voiture ? Taxi à réserver à l'avance, ou covoiturage entre participants : organisez-vous sur le groupe WhatsApp du week-end (lien envoyé avec la confirmation d'inscription). Horaires à vérifier avant de partir, ils changent selon la saison.</p>
   </div>
 </section>
 
@@ -862,9 +862,10 @@ const FORM_ENDPOINT = "https://api.leclosdesclefs.com/";
 const CONTACT_EMAIL = "jb@leclosdesclefs.com";
 const FEE = 50;          /* participation au stage, par personne */
 const BREAKFAST = 10;
-/* Lien d'invitation du groupe WhatsApp : a coller ici une fois le groupe cree.
+/* Lien d'invitation du groupe WhatsApp. Laisse vide : la page est indexee par Google,
+   le lien est donc envoye aux inscrits avec leur confirmation, pas affiche ici.
    Tant qu'il est vide, l'encart WhatsApp reste masque. */
-const WHATSAPP_URL = "https://chat.whatsapp.com/LRNcnHU5wK89C4jb9yf20D";
+const WHATSAPP_URL = "";
 
 /* ---------------------------- i18n ----------------------------
    Le francais vit dans le HTML ; l'anglais ici, par cle data-i18n. */
@@ -1000,7 +1001,7 @@ const EN = {
   so5p:"A direct train runs from Bueil to Paris Saint-Lazare in about an hour: museums, department stores, and back in time for dinner.",
   so5h:"Bueil station is 6 km from the village, with direct trains to Paris Saint-Lazare.",
   so5a:"Times on SNCF Connect →",
-  soNote:"No car? Book a taxi in advance, or share a car with other participants: sort it out on the <a href=\"https://chat.whatsapp.com/LRNcnHU5wK89C4jb9yf20D\" target=\"_blank\" rel=\"noopener\">WhatsApp group</a>. Check opening times before you go, as they change with the season.",
+  soNote:"No car? Book a taxi in advance, or share a car with other participants: sort it out on the weekend's WhatsApp group (link sent with your booking confirmation). Check opening times before you go, as they change with the season.",
   goEyebrow:"Getting here from London",
   goTitle:"The easiest and cheapest ways",
   goLede:"To arrive on Friday around 3 pm and leave on Sunday around 3 pm. Book early: prices rise fast as the date gets closer.",
