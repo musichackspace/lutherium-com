@@ -29,3 +29,5 @@ id = "5d3184c26b0540bbb5053f58d41cfacb"
 #   MAILGUN_SMTP_PASSWORD
 #   SHEET_URL      (URL de l'application web Apps Script, voir google-sheet.gs)
 #   SHEET_SECRET   (le meme secret que dans google-sheet.gs)
+#   WHATSAPP_URL   (lien d'invitation du groupe WhatsApp du stage, envoye dans l'accuse
+#                   de reception aux inscrits ; hors du depot car la page est publique)

@@ -125,6 +125,51 @@ async function appendToSheet(env, clean, message) {
   if (!res.ok || !out.includes('"ok":true')) throw new Error(`sheet ${res.status}: ${out.slice(0, 200)}`);
 }
 
+/* Accuse de reception envoye a la personne qui s'inscrit, dans la langue du site :
+   recapitulatif de ses reponses et lien du groupe WhatsApp (secret WHATSAPP_URL,
+   jamais publie sur la page). La confirmation avec les coordonnees bancaires
+   reste envoyee a la main. Reponse -> JUDO_TO_EMAIL. */
+const JUDO_FR_LABELS = {
+  statut: "Statut", role: "Vous venez en tant que", nom: "Nom", email: "E-mail", telephone: "Téléphone",
+  club: "Club", grade: "Grade", participation: "Frais de stage", samedi_apres_midi: "Séance du samedi après-midi",
+  transport: "Trajet", liste_publique: "Affiché(e) dans « Qui vient ? »", hebergement: "Chambre", nuits: "Nuits",
+  partage_avec: "Partage avec", petits_dejeuners: "Petits-déjeuners", regime: "Régime",
+  allergies: "Allergies / précisions", total_estime: "Total estimé (stage + chambre + petits-déjeuners)",
+};
+
+function ackEmail(env, clean, message) {
+  const fr = !String(clean.langue || "fr").toLowerCase().startsWith("en");
+  const first = (clean.nom.trim().split(/\s+/)[0] || "").slice(0, 40);
+  const interested = clean.statut === "Intéressé(e)";
+  const recap = JUDO_FIELDS.filter(([k]) => clean[k] && k !== "langue")
+    .map(([k, label]) => fr ? `${JUDO_FR_LABELS[k] || label} : ${clean[k]}` : `${label}: ${toEn(clean[k])}`)
+    .join("\n") + (message ? `\n\nMessage${fr ? " " : ""}:\n${message}` : "");
+  const wa = env.WHATSAPP_URL;
+  const text = fr ? [
+    `Bonjour ${first},`, "",
+    interested
+      ? "Merci pour votre intérêt pour le stage de judo du 26 au 28 février 2027 au Clos des Clefs. Nous vous tiendrons au courant."
+      : "Merci, votre inscription au stage de judo du 26 au 28 février 2027 au Clos des Clefs est bien reçue. Nous vous enverrons la confirmation de réservation, avec les coordonnées bancaires pour le paiement, dans les prochains jours.",
+    ...(wa ? ["", "Annonces, covoiturages et questions : rejoignez le groupe WhatsApp du week-end :", wa] : []),
+    "", "Vos réponses :", recap, "",
+    "Une correction ou une question ? Répondez simplement à cet e-mail.", "",
+    "À bientôt sur le tatami,", "Le Clos des Clefs", "https://leclosdesclefs.com/stage-judo/",
+  ] : [
+    `Hello ${first},`, "",
+    interested
+      ? "Thank you for your interest in the judo weekend, 26 – 28 February 2027, at Le Clos des Clefs. We'll keep you posted."
+      : "Thank you, we've received your registration for the judo weekend, 26 – 28 February 2027, at Le Clos des Clefs. We'll send your booking confirmation, with the bank details for payment, in the next few days.",
+    ...(wa ? ["", "Announcements, car-shares and questions: join the weekend's WhatsApp group:", wa] : []),
+    "", "Your answers:", recap, "",
+    "Anything to correct, or a question? Just reply to this email.", "",
+    "See you on the mat,", "Le Clos des Clefs", "https://leclosdesclefs.com/stage-judo/?lang=en",
+  ];
+  return {
+    subject: fr ? "Stage de judo, 26 – 28 février 2027 : inscription reçue" : "Judo weekend, 26 – 28 February 2027: registration received",
+    text: text.join("\n") + "\n",
+  };
+}
+
 async function listPeople(env) {
   if (!env.JUDO) return [];
   const out = await env.JUDO.list({ prefix: "p:", limit: MAX_PEOPLE });
@@ -207,16 +252,18 @@ export default {
       : ["Le Clos des Clefs", clean.evenement || "Demande", clean.date, clean.nom]
           .filter(Boolean).join(" — ");
 
+    const smtp = {
+      host: env.MAILGUN_SMTP_HOST,
+      port: Number.parseInt(env.MAILGUN_SMTP_PORT, 10),
+      secure: false,
+      startTls: true,
+      credentials: { username: env.MAILGUN_SMTP_USER, password: env.MAILGUN_SMTP_PASSWORD },
+      authType: "plain",
+    };
+
     try {
       await WorkerMailer.send(
-        {
-          host: env.MAILGUN_SMTP_HOST,
-          port: Number.parseInt(env.MAILGUN_SMTP_PORT, 10),
-          secure: false,
-          startTls: true,
-          credentials: { username: env.MAILGUN_SMTP_USER, password: env.MAILGUN_SMTP_PASSWORD },
-          authType: "plain",
-        },
+        smtp,
         {
           from: { name: env.CONTACT_FROM_NAME, email: env.CONTACT_FROM_EMAIL },
           to: (judo && env.JUDO_TO_EMAIL) || env.CONTACT_TO_EMAIL,
@@ -236,6 +283,14 @@ export default {
       catch (err) { console.error("judo: list update failed", err && err.message); }
       ctx.waitUntil(appendToSheet(env, clean, message)
         .catch(err => console.error("judo: sheet append failed", err && err.message)));
+      const ack = ackEmail(env, clean, message);
+      ctx.waitUntil(WorkerMailer.send(smtp, {
+        from: { name: env.CONTACT_FROM_NAME, email: env.CONTACT_FROM_EMAIL },
+        to: { name: clean.nom, email: clean.email },
+        reply: { name: env.CONTACT_FROM_NAME, email: env.JUDO_TO_EMAIL || env.CONTACT_TO_EMAIL },
+        subject: ack.subject,
+        text: ack.text,
+      }).catch(err => console.error("judo: acknowledgement failed", err && err.message)));
     }
 
     return json(200, { ok: true }, headers);
