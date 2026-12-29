@@ -4,11 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Stage de judo, 26–28 février 2027 — Judo Club de La Couture-Boussey</title>
-<!-- Page cachee : ni lien depuis le site, ni sitemap, ni indexation.
-     On ne la met pas dans robots.txt : ce fichier est public et revelerait l'adresse. -->
-<meta name="robots" content="noindex, nofollow" />
+<!-- Page publique et indexee : liee depuis le site, dans le sitemap. -->
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<!-- Pour les moteurs de recherche : en francais, comme la page par defaut (mise a jour par setLang). -->
+<meta name="description" content="Stage de judo du 26 au 28 février 2027 à La Couture-Boussey (Eure, Normandie) : judo, jiu-jitsu brésilien, ju-jitsu et self-défense avec Michel Bréban et Isabelle Bacon. Ouvert aux judokas, accompagnants bienvenus, hébergement sur place." />
+<link rel="canonical" href="https://leclosdesclefs.com/stage-judo/" />
+<link rel="alternate" hreflang="fr" href="https://leclosdesclefs.com/stage-judo/" />
+<link rel="alternate" hreflang="en" href="https://leclosdesclefs.com/stage-judo/?lang=en" />
+<link rel="alternate" hreflang="x-default" href="https://leclosdesclefs.com/stage-judo/" />
 <!-- Apercu des liens partages (WhatsApp, iMessage, Facebook...) : en anglais, pour nos invites londoniens. -->
-<meta name="description" content="Judo weekend, 26–28 February 2027, in La Couture-Boussey, Normandy: four discovery sessions with Michel Bréban and Isabelle Bacon for the Tokei club from London. £50 per judoka, rooms from £30 a night, plus-ones welcome." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Le Clos des Clefs" />
 <meta property="og:locale" content="en_GB" />
@@ -19,7 +23,57 @@
 <meta property="og:image" content="https://leclosdesclefs.com/images/dojo-isabelle-bacon.jpg" />
 <meta property="og:image:width" content="1320" />
 <meta property="og:image:height" content="1049" />
+<meta property="og:image:alt" content="The dojo of the Complexe sportif Isabelle Bacon, La Couture-Boussey" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Judo weekend, 26–28 February 2027 — La Couture-Boussey, Normandy" />
+<meta name="twitter:description" content="Judo, BJJ, ju-jitsu and self-defence with Michel Bréban and Isabelle Bacon. £50 per judoka, rooms from £30 a night, plus-ones welcome." />
+<meta name="twitter:image" content="https://leclosdesclefs.com/images/dojo-isabelle-bacon.jpg" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportsEvent",
+  "name": "Stage de judo du Judo Club de La Couture-Boussey",
+  "alternateName": "Judo weekend, La Couture-Boussey, 26–28 February 2027",
+  "description": "Trois jours sur le tatami avec Michel Bréban et Isabelle Bacon : quatre séances découverte de judo, jiu-jitsu brésilien, ju-jitsu fight, ju-jitsu duo et self-défense, avec le Tokei de Londres. Accompagnants bienvenus, hébergement au Clos des Clefs.",
+  "sport": "Judo",
+  "url": "https://leclosdesclefs.com/stage-judo/",
+  "image": ["https://leclosdesclefs.com/images/dojo-isabelle-bacon.jpg"],
+  "inLanguage": ["fr", "en"],
+  "startDate": "2027-02-26T15:00:00+01:00",
+  "endDate": "2027-02-28T15:00:00+01:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "SportsActivityLocation",
+    "name": "Complexe sportif Isabelle Bacon",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "13 bis rue d'Ézy",
+      "postalCode": "27750",
+      "addressLocality": "La Couture-Boussey",
+      "addressRegion": "Normandie",
+      "addressCountry": "FR"
+    }
+  },
+  "organizer": {
+    "@type": "SportsOrganization",
+    "name": "Judo Club de La Couture-Boussey (JAC-27)",
+    "url": "https://leclosdesclefs.com/stage-judo/#club"
+  },
+  "performer": [
+    { "@type": "Person", "name": "Michel Bréban" },
+    { "@type": "Person", "name": "Isabelle Bacon" }
+  ],
+  "offers": {
+    "@type": "Offer",
+    "name": "Participation au stage, par judoka",
+    "price": "50",
+    "priceCurrency": "GBP",
+    "availability": "https://schema.org/InStock",
+    "url": "https://leclosdesclefs.com/stage-judo/#inscription"
+  }
+}
+</script>
 <meta name="theme-color" content="#6f7d66" />
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
 <link rel="icon" href="/favicon-512.png" type="image/png" sizes="512x512" />
@@ -999,6 +1053,7 @@ const EN = {
   footQ:"Any questions?",
 
   metaTitle:"Judo weekend, 26–28 February 2027 — Judo Club de La Couture-Boussey",
+  metaDesc:"Judo weekend, 26–28 February 2027, in La Couture-Boussey, Normandy: judo, BJJ, ju-jitsu and self-defence with Michel Bréban and Isabelle Bacon. £50 per judoka, rooms from £30 a night, plus-ones welcome.",
   needed:"Please give your name and a valid email address so we can confirm your booking.",
   sending:"Sending…",
   sendingOk:"Thank you — your registration has been sent. We'll confirm your booking by email.",
@@ -1010,6 +1065,7 @@ const FR = {};
 NODES.forEach(n => { FR[n.dataset.i18n] = n.innerHTML; });
 const FR_EXTRA = Object.assign({}, FR, {
   metaTitle: document.title,
+  metaDesc: document.querySelector('meta[name="description"]').content,
   needed:"Indiquez votre nom et une adresse e-mail valide, pour que nous puissions confirmer votre réservation.",
   sending:"Envoi en cours…",
   sendingOk:"Merci — votre inscription est bien envoyée. Nous vous confirmerons votre réservation par e-mail.",
@@ -1040,6 +1096,12 @@ function setLang(lang){
     a.href = lang === "en" ? a.dataset.hrefEn : a.dataset.hrefFr;
   });
   document.title = STR.metaTitle;
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.content = STR.metaDesc;
+  /* L'URL canonique suit l'adresse (?lang=en ou non), pas la langue affichee. */
+  const can = document.querySelector('link[rel="canonical"]');
+  const urlEn = new URLSearchParams(location.search).get("lang") === "en";
+  if (can) can.href = "https://leclosdesclefs.com/stage-judo/" + (urlEn ? "?lang=en" : "");
   document.querySelectorAll(".lang button").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   try { localStorage.setItem("closdesclefs-lang", lang); } catch (e) {}
